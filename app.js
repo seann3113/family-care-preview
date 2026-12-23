@@ -233,6 +233,7 @@ function accountUI(){
 }
 accountUI()
 const hero=$('.forest,.hero'), headline=hero.querySelector('h1'), initial=headline.innerHTML
+const description=hero.querySelector('p'), initialDescription=description.textContent
 const actions=hero.querySelectorAll('.buttons b,.ctas b')
 bind(actions[1],'가족 간병인 신청 현황')
 let current=0,cycling=false,bannerTimer
@@ -248,7 +249,7 @@ function slide(n){
  const [h,p,label,key]=heroSlides[current]
  hero.classList.toggle('alt',current!==0)
  headline.innerHTML=current?h:initial
- hero.querySelector('p').textContent=p
+ description.textContent=current?p:initialDescription
  actions[0].firstChild.nodeValue=label+' ';bind(actions[0],key)
  pager.querySelector('b').textContent='0'+(current+1)
  pager.style.setProperty('--progress',((current+1)*100/6)+'%')
