@@ -59,7 +59,7 @@ function resize(){
  const overview=fit&&!document.body.classList.contains('inside')
  document.body.classList.toggle('fit',overview)
  const ratio=(canvas.clientWidth-1)/1800
- const scale=overview?Math.min(ratio,(canvas.clientHeight-5)/1120):innerWidth<1080?1:Math.min(ratio,1.21)
+ const scale=overview?Math.min(ratio,(canvas.clientHeight-5)/1120):1
  document.documentElement.style.setProperty('--scale',scale)
  fitButton.textContent=fit?'기본 보기':'한눈에'
  fitButton.setAttribute('aria-pressed',String(fit))
@@ -75,6 +75,7 @@ fold.onclick=()=>{
 all('.brand,.home').forEach(e=>bind(e,()=>{if(route)navigate('');slide(0);canvas.scrollTo(0,0)}))
 all('footer div,.sublink').forEach(e=>bind(e,e.textContent.trim()))
 const mainNav=$('header nav')
+mainNav.setAttribute('aria-label','주요 서비스')
 const headerMain=mainNav.closest('main')
 mainNav.insertAdjacentHTML('beforeend','<button>서비스 소개</button><button>제휴 안내</button>')
 $('.utility').remove()
@@ -236,8 +237,12 @@ const actions=hero.querySelectorAll('.buttons b,.ctas b')
 bind(actions[1],'가족 간병인 신청 현황')
 let current=0,cycling=false,bannerTimer
 const pager=hero.querySelector('.pager')||document.createElement('div')
-pager.className='pager';hero.append(pager)
-pager.innerHTML='<button aria-label="이전 배너">‹</button><b>01</b><span class="track"></span>06<button aria-label="다음 배너">›</button><button class="pause">▶</button>'
+pager.className='pager'
+pager.setAttribute('role','group')
+pager.setAttribute('aria-label','배너 조작')
+headline.setAttribute('aria-live','polite')
+hero.append(pager)
+pager.innerHTML='<button aria-label="이전 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><b>01</b><span class="track"></span>06<button aria-label="다음 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button class="pause">▶</button>'
 function slide(n){
  current=(n+heroSlides.length)%heroSlides.length
  const [h,p,label,key]=heroSlides[current]
@@ -275,7 +280,7 @@ function display(title,content,init){
  clearInterval(guideTimer)
  panel.classList.toggle('login-modal',title==='회원 로그인')
  currentView=()=>display(title,content,init)
- panel.innerHTML='<div class="titlebar">'+(stack.length?'<button aria-label="이전 화면" data-back>‹</button>':'')+'<div id="panelTitle">'+title+'</div><button aria-label="닫기" data-close>×</button></div><div class="sheet">'+content+'</div>'
+ panel.innerHTML='<div class="dialog-heading">'+(stack.length?'<button aria-label="이전 화면" data-back>‹</button>':'')+'<div id="panelTitle">'+title+'</div><button aria-label="닫기" data-close>×</button></div><div class="sheet">'+content+'</div>'
  if(!panel.open)panel.showModal()
  panel.scrollTop=0
  panel.querySelector('[data-close]').focus({preventScroll:true})
@@ -488,6 +493,7 @@ function pageContent(title,content,init){
  canvas.scrollTop=0
  $('#page-title').focus({preventScroll:true})
  const current=page.querySelector('[aria-current]')
+ current.firstElementChild.setAttribute('aria-current','page')
  const rail=current.parentElement
  rail.scrollLeft=current.offsetLeft-(rail.clientWidth-current.offsetWidth)/2
 }
