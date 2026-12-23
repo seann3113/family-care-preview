@@ -2,14 +2,11 @@
  --req-paper:#fefffe;--req-tint:#f4f7f6;--req-blue:#235399;--req-blue-bg:#eaf2ff;
  --req-wait:#854510;--req-wait-bg:#fff1de;--req-ready:#00634e;--req-ready-bg:#e5f5ed;
 }
-.inside .requirements,.fit .requirements{display:none}
 .requirements{
  --req-accent:var(--accent,var(--a));--req-muted:var(--muted,var(--sub));
  margin-top:48px;border-top:1px solid var(--line);padding-top:36px;line-height:1.6;
  color:var(--ink);font-size:16px;text-align:left
 }
-.canvas>.requirements{width:min(92%,1392px);margin-inline:auto}
-[data-theme="4"] .canvas>.requirements{width:min(89%,1304px)}
 .requirements-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
 .requirements h2{margin:0;font-size:clamp(22px,2vw,28px);line-height:1.35;font-weight:700;letter-spacing:-.02em}
 .requirements p{font-size:15px;font-weight:450;margin:8px 0 0;color:var(--req-muted)}
@@ -44,7 +41,6 @@
  .requirements thead th:last-child{width:108px}
 }
 @media(max-width:800px){
- .canvas>.requirements,[data-theme="4"] .canvas>.requirements{width:calc(100% - 32px)}
  .requirements{margin-top:32px;padding-top:28px}
  .requirements-top{gap:16px;margin-bottom:16px}
  .requirements fieldset{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}

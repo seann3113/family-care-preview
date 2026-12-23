@@ -37,7 +37,7 @@ function bind(el,key){
 const canvas=document.createElement('div')
 canvas.className='canvas'
 site.before(canvas)
-canvas.append(site,$('.requirements'),$('.foot'))
+canvas.append(site,$('.foot'))
 const fitButton=document.createElement('button')
 fitButton.id='fit'
 $('#fold').before(fitButton)
