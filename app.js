@@ -203,13 +203,19 @@ canvas.addEventListener('scroll',()=>closeMenu())
 addEventListener('resize',()=>closeMenu())
 all('.action,.shortcuts article').forEach((e,i)=>bind(e,quick[i]))
 all('.resources>div').forEach((e,i)=>bind(e,['이용 리뷰','상담 연결','카톡 상담'][i]))
-all('.clip,.clips article').forEach((e,i)=>bind(e,'영상'+i))
+bind($('.quick h2'),'빠른 이용')
+bind($('.stats'),'방문자 현황')
 all('.entry').forEach((e,i)=>{
  const [title,date,count]=notices[i];e.childNodes.forEach(node=>{if(node.nodeType===3&&node.textContent.trim())node.nodeValue=title})
  const hits=e.querySelector('span');if(hits.lastChild?.nodeType===3)hits.lastChild.nodeValue=' '+count
  e.querySelector('time').textContent=date;bind(e,'공지'+i)
 })
-bind($('.news h2 span,.notice h2 small'),'공지사항')
+const noticeHeading=$('.news h2,.notice h2')
+bind(noticeHeading.querySelector('span,small'),'공지사항')
+noticeHeading.addEventListener('click',e=>{
+ if(e.target.closest('[role=button]'))return
+ navigate('공지사항')
+})
 const account=$('.login,.signin'), greet=$('.intro,.welcome')
 const defaultGreeting=greet.innerHTML, defaultAccount=account.innerHTML
 function accountUI(){
@@ -227,6 +233,10 @@ const hero=$('.forest,.hero')
 const headline=hero.querySelector('h1'), description=hero.querySelector('p')
 const actions=hero.querySelectorAll('.buttons b,.ctas b')
 const firstPhoto=hero.querySelector('img')
+hero.addEventListener('click',e=>{
+ if(e.target.closest('.buttons,.ctas,.pager'))return
+ if(!window.getSelection().toString())actions[0].click()
+})
 const heroSlides=[
  {title:headline.innerHTML, text:description.textContent, image:firstPhoto.getAttribute('src'),
   alt:'숲길을 함께 걸으며 웃는 두 남성', primary:'가족 간병인 신청', secondary:'신청 현황 확인', history:'가족 간병인 신청 현황'},
@@ -310,9 +320,8 @@ const field=(name,label,value='',type='text',extra='')=>'<label>'+label+'<input 
 const select=(name,label,opts)=>'<label>'+label+'<select name="'+name+'">'+opts.map(x=>'<option>'+one(x)+'</option>').join('')+'</select></label>'
 const area=(label,value='')=>'<label>'+label+'<textarea name="text" required maxlength="600">'+one(value)+'</textarea></label>'
 const pairs=(a,b)=>'<div class="pairs">'+a+b+'</div>'
-let stack=[],currentView=null,guideTimer
+let stack=[],currentView=null
 function display(title,content,init){
- clearInterval(guideTimer)
  panel.classList.toggle('login-modal',title==='회원 로그인')
  currentView=()=>display(title,content,init)
  panel.innerHTML='<div class="dialog-heading">'+(stack.length?'<button aria-label="이전 화면" data-back>‹</button>':'')+'<div id="panelTitle">'+title+'</div><button aria-label="닫기" data-close>×</button></div><div class="sheet">'+content+'</div>'
@@ -332,7 +341,7 @@ function complete(title,desc,to='홈',label='홈으로'){
  }
  display(title,'<div class="complete">✓</div><p>'+desc+'</p>'+hint('목업에서만 처리되었습니다. 실제 전송이나 결제는 없습니다.')+primary(label,to))
 }
-panel.onclose=()=>{clearInterval(guideTimer);stack=[];currentView=null}
+panel.onclose=()=>{stack=[];currentView=null}
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#/"]')
  if(link&&link.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();renderRoute();return}
@@ -383,11 +392,11 @@ function family(transfer=false){
 function professional(){
  form('전문 간병인 요청',hint()+'<h3>환자 성함을 입력해 주세요.</h3>',field('name','환자 성명','김예시'),'다음',v=>{
   steps.push(professional)
-  form('전문 간병인 요청',summary('환자',v.name)+hint('이후 단계는 맞춤형 매칭을 위한 예시입니다.'),field('hospital','병원명','가온병원')+select('mobility','환자 상태',['자가보행 가능','휠체어 이용','와상 상태','지팡이 보행'])+field('start','간병 시작일',today(),'date')+select('shift','필요한 시간',['주간','야간','24시간'])+select('preference','간병인 성별',['무관','여성','남성']),'요청하기',v=>saveRequest('전문 간병인',[v.hospital,v.mobility,v.start,v.shift,v.preference]))
+  form('전문 간병인 요청',summary('환자',v.name)+hint('이후 단계는 맞춤형 매칭을 위한 예시입니다.'),field('hospital','병원명','가온병원')+select('mobility','환자 상태',['자가보행 가능','휠체어 이용','와상 상태','지팡이 보행'])+field('start','간병 시작일',today(),'date')+select('shift','필요한 시간',['주간','야간','24시간'])+select('preference','간병인 성별',['무관','여성','남성']),'요청하기',data=>saveRequest('전문 간병인',[v.name,data.hospital,data.mobility,data.start,data.shift,data.preference]))
  })
 }
 function accompany(){
- form('동행 매니저 요청서',hint(),'<h3>1. 환자 정보</h3>'+info('김예시 · 010-0000-0000 · 생년월일 확인 예시')+select('mobility','환자 상태',['자가보행 가능','휠체어 이용','와상 상태','지팡이 보행'])+'<h3>2. 동행 정보</h3>'+field('from','출발지 주소','서울역 1번 출구')+field('to','목적지 주소','서울시 중구 가온로 1')+field('hospital','병원 이름','가온병원')+select('how','이동 수단',['대중교통(버스)','택시','이동 약자 택시'])+pairs(field('day','예약 일자',today(),'date'),field('hour','예약 시간','10:00','time'))+'<h3>3. 동행 시간 및 이용요금</h3>'+select('length','동행 시간',Array.from({length:21},(_,i)=>(i+4)+'시간'))+'<p class="fine" id="price"></p>','동행 요청하기',v=>saveRequest('동행 매니저',[v.day+' '+v.hour,v.length,v.how,v.from+' → '+v.hospital]))
+ form('동행 매니저 요청서',hint(),'<h3>1. 환자 정보</h3>'+info('김예시 · 010-0000-0000 · 생년월일 확인 예시')+select('mobility','환자 상태',['자가보행 가능','휠체어 이용','와상 상태','지팡이 보행'])+'<h3>2. 동행 정보</h3>'+field('from','출발지 주소','서울역 1번 출구')+field('to','목적지 주소','서울시 중구 가온로 1')+field('hospital','병원 이름','가온병원')+select('how','이동 수단',['대중교통(버스)','택시','이동 약자 택시'])+pairs(field('day','예약 일자',today(),'date'),field('hour','예약 시간','10:00','time'))+'<h3>3. 동행 시간 및 이용요금</h3>'+select('length','동행 시간',Array.from({length:21},(_,i)=>(i+4)+'시간'))+'<p class="fine" id="price"></p>','동행 요청하기',v=>saveRequest('동행 매니저',[v.day+' '+v.hour,v.length,v.how,v.from+' → '+v.to,v.hospital,v.mobility]))
  const lengthBox=page.querySelector('[name=length]')
  lengthBox.onchange=()=>$('#price').textContent='총 이용요금 예시 · '+(parseInt(lengthBox.value)*18000).toLocaleString()+'원 (수수료 포함)'
  lengthBox.onchange()
@@ -528,17 +537,78 @@ function pageContent(title,content,init){
  rail.scrollLeft=current.offsetLeft-(rail.clientWidth-current.offsetWidth)/2
 }
 addEventListener('hashchange',()=>renderRoute())
-function guide(which){
- const steps=which?[['간병인 확인','간병인 정보를 확인하고 휴대폰 인증을 진행합니다.'],['간병 내용 기록','날짜와 시작·종료 시간을 정하고 돌봄 내용을 작성합니다.'],['일지 저장','저장한 뒤 목록에서 날짜별 기록을 확인합니다.']]:[['신규등록','간병인 요청에서 가족 또는 지인간병 신청을 선택합니다.'],['보험사 선택','가입한 간병보험사를 찾고 선택 완료를 누릅니다.'],['신청 현황','신청 내용을 확인하고 서비스 현황에서 진행 상태를 조회합니다.']]
- let i=0
- function draw(){
- display(which?'간병일지 작성 방법':'가족 간병 신청 방법','<div class="stage"><img src="assets/'+(which?'diary':'2')+'.png" alt=""><div class="meter"><div style="width:'+((i+1)/3*100)+'%"></div></div><h3>0'+(i+1)+' · '+steps[i][0]+'</h3><p>'+steps[i][1]+'</p></div>'+pairs('<button id="replay" class="light">처음부터</button>','<button class="light" id="step">'+(i===2?'다시 보기':'다음 단계')+'</button>')+primary(which?'간병일지 작성':'가족 간병인 신청')+'<p class="fine">유튜브 연결 전 임시 안내입니다.</p>',()=>{
-  $('#replay').onclick=()=>{i=0;draw()}
-  $('#step').onclick=()=>{i=(i+1)%3;draw()}
-  if(i<2&&!reduce.matches)guideTimer=setTimeout(()=>{i++;draw()},4500)
- })
+const phoneHint='전화 상담 체험입니다. 실제 전화가 걸리거나 예약 정보가 전송되지 않습니다.'
+const phoneHours=()=>summary('월~금','09:00 – 22:00')+summary('토·일 및 공휴일','09:00 – 18:00')
+function phoneBooking(){
+ const saved=pageState.callback
+ if(saved){
+  return display('전화 상담 예약 내역',hint(phoneHint)+summary('상담 주제',one(saved.topic))+
+   summary('예약 일시',one(saved.day+' '+saved.time))+summary('예시 연락처','010-0000-0000')+
+   primary('예약 변경','전화 상담 예약')+btn('예약 취소','상담 취소 확인','light'))
  }
- draw()
+ display('간편 전화등록',hint(phoneHint)+phoneHours()+info('상담받고 싶은 주제와 시간을 선택하세요. 예약 내역은 이 탭에서 확인할 수 있습니다.')+
+  '<label class="check"><input type="checkbox">위 내용을 확인했습니다.</label><button class="primary" data-go="전화 상담 예약" disabled>상담 시간 선택</button>',sheet=>{
+   sheet.querySelector('input').onchange=e=>sheet.querySelector('.primary').disabled=!e.target.checked
+  })
+}
+function scheduleCallback(previous=pageState.callback){
+ const days=[1,2,3].map(offset=>{
+  const d=new Date()
+  d.setDate(d.getDate()+offset)
+  return d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'})
+ })
+ form('전화 상담 예약',hint(phoneHint)+summary('예시 연락처','010-0000-0000'),
+  select('topic','상담 주제',['가족 간병 신청','전문 간병인 요청','병원 동행','간병일지','보험금 청구'])+
+  select('day','상담 날짜',days)+select('time','상담 시간',['09:00','10:30','13:30','15:00','16:30']),
+  '예약 확인',v=>{
+   stack[stack.length-1]=()=>scheduleCallback(v)
+   display('예약 내용을 확인해 주세요',summary('상담 주제',one(v.topic))+summary('예약 일시',one(v.day+' '+v.time))+
+    hint(phoneHint)+'<button type="button" class="primary" id="save-callback">예약 확정 체험</button>'+
+    '<button type="button" class="light" data-back>다시 선택</button>',sheet=>{
+     sheet.querySelector('#save-callback').onclick=()=>{
+      pageState.callback=v
+      persist()
+      openPage('간편 전화등록',true)
+     }
+    })
+  },display)
+ if(previous){
+  for(const input of panel.querySelectorAll('select')){
+   const value=previous[input.name]
+   if(Array.from(input.options).some(o=>o.value===value))input.value=value
+  }
+ }
+}
+function chat(messages=[]){
+ const topics=[
+  ['원격일지작성',/일지|기록|원격/,'간병인 확인 후 날짜와 돌봄 시간을 입력하세요. 작성한 일지는 목록에서 수정할 수 있어요.','간병일지 작성'],
+  ['병원 동행',/동행|매니저/,'출발지와 병원, 예약 시간을 선택하면 동행 시간에 따른 예상 요금을 볼 수 있어요.','동행 매니저 요청'],
+  ['보험금 청구하기',/청구|보험|서류/,'보험사를 고르고 경위서와 예시 서류를 차례로 확인해 보세요.','보험금 청구하기'],
+  ['간병인 요청',/간병|가족|돌봄/,'가족이나 지인이 돌보는 경우 신규등록을, 도움이 필요한 경우 전문 간병인 요청을 선택하세요.','간병인 요청'],
+  ['상담 예약',/전화|예약|상담|시간/,'평일은 오전 9시부터 밤 10시까지, 주말과 공휴일은 오후 6시까지입니다. 희망 시간을 선택해 보세요.','간편 전화등록'],
+  ['회원 문의',/회원|로그인|가입/,'회원 문의에 내용을 남기면 같은 탭에서 다시 확인할 수 있어요.','회원 문의']
+ ]
+ display('카톡 상담',hint('자동 답변 체험입니다. 실제 카카오톡으로 전송되지 않습니다. 개인정보는 입력하지 마세요.')+
+   '<div class="chat-log" role="log" aria-label="상담 대화" tabindex="0"><p>어떤 도움이 필요하신가요?</p>'+messages.join('')+'</div>'+
+   '<div class="tags">'+topics.map(([label])=>'<button type="button">'+label+'</button>').join('')+'</div>'+
+   '<form class="chat-form"><input aria-label="상담 메시지" autocomplete="off" placeholder="궁금한 내용을 입력하세요" maxlength="200" required><button class="primary">보내기</button></form>',sheet=>{
+    const log=sheet.querySelector('.chat-log'), input=sheet.querySelector('input')
+    function send(text){
+     if(!text.trim()){input.value='';input.focus();return}
+     const topic=topics.find(([,pattern])=>pattern.test(text.replace(/\s/g,'')))
+     const reply=topic?topic[2]:'아래에서 상담 주제를 선택하거나 회원 문의를 남겨 주세요.'
+     const target=topic?topic[3]:'회원 문의'
+     const turn='<p class="sent">'+one(text)+'</p><p>'+reply+'</p>'+btn(target,target,'light')
+     messages.push(turn)
+     log.insertAdjacentHTML('beforeend',turn)
+     log.scrollTop=log.scrollHeight
+     input.value=''
+    }
+    log.scrollTop=log.scrollHeight
+    sheet.querySelectorAll('.tags button').forEach(b=>b.onclick=()=>send(b.textContent))
+    sheet.querySelector('form').onsubmit=e=>{e.preventDefault();send(input.value)}
+   })
+ currentView=()=>chat(messages)
 }
 function loginModal(){
  display('회원 로그인',`
@@ -594,13 +664,25 @@ function showScreen(k){
  }
  if(/^수정\d+$/.test(k)){steps.push(()=>showScreen('일지 목록'));return logForm(+k.slice(2))}
  if(/^자료\d+$/.test(k)){const [title,text,to]=resources[+k.slice(2)];return pageContent(title,info(text)+primary(to))}
- if(k.endsWith(' 현황')&&k!=='서비스 현황')return historyView(k.replace(/ (신청|요청) 현황/,''))
+ const history=k.match(/^(.+) (신청|요청) 현황$/)
+ if(history)return historyView(history[1])
  if(k==='계정')k=pageState.logged?'마이페이지':'로그인'
  switch(k){
+ case '빠른 이용':return display(k,list(quick))
+ case '방문자 현황':{
+  const numbers=all('.stats b').map(b=>parseInt(b.textContent.replaceAll(',',''),10))
+  const diff=numbers[0]-numbers[1]
+  return display(k,hint('시안 확인용 예시 수치입니다.')+
+   ['오늘','어제','누적'].map((label,i)=>summary(label,numbers[i].toLocaleString('ko-KR')+'명')).join('')+
+   info('전일 대비 '+(diff>0?'+':'')+diff.toLocaleString('ko-KR')+'명'))
+ }
  case '서비스 현황':return display(k,cards(Object.keys(groups).slice(0,3)))
  case '고객센터':return display(k,cards(['알림게시판','고객의 소리','빠른 고객지원']))
  case '회사소개':return display(k,cards(['센터 안내']))
- case '회사 소개':case '서비스 소개':return pageContent(k,'<div class="center-banner">가족간병지원센터</div><p>가족과 지인의 간병 신청부터 전문 간병인 매칭, 병원 동행까지 필요한 돌봄을 연결합니다.</p>'+info('환자 상태와 시간에 맞춘 매칭\n간병인 일정과 신청 내역 확인\n간병일지 작성과 보험 청구 서류 준비\n상담과 이용 후기')+list(['서비스 현황','상담 연결','제휴 안내']))
+ case '서비스 소개':return pageContent(k,'<h3>필요한 돌봄을 선택하세요</h3>'+
+  info('직접 간병하는 가족이나 지인이 있다면 가족 간병을 신청하세요. 돌봐 줄 분이 필요하면 전문 간병인을 요청할 수 있습니다.')+
+  list(['가족 간병인 신청','전문 간병인 요청','동행 매니저 요청'])+'<h3>간병 기록과 청구</h3>'+list(['간병일지 작성','일지 목록','보험금 청구하기','청구 내역 조회하기']))
+ case '회사 소개':return pageContent(k,'<div class="center-banner">가족간병지원센터</div><p>가족과 지인의 간병 신청부터 전문 간병인 매칭, 병원 동행까지 필요한 돌봄을 연결합니다.</p>'+info('환자 상태와 시간에 맞춘 매칭\n간병인 일정과 신청 내역 확인\n간병일지 작성과 보험 청구 서류 준비\n상담과 이용 후기')+list(['서비스 현황','상담 연결','제휴 안내']))
  case '제휴 안내':return pageContent(k,hint('케어헬퍼 제휴 목록을 참고한 예시입니다.')+['STCO','최고집','바른정비','네일어그','더케이모터스','SK 공식인증 조앤대리점','춘향전','원주광택','커피베르','원가해물순두부'].map((t,i)=>summary(i===3?'순천시':i===4?'수원시':'원주시',t)).join('')+primary('지점 신청'))
  case '이용약관':case '개인정보처리방침':return display(k,hint(mock)+info('이 목업은 예시 데이터로 동작합니다. 입력한 기록은 브라우저 탭에서만 유지하며 실제 계정, 인증, 계약, 보험 청구 또는 결제에 사용하지 않습니다.')+btn('체험 기록 초기화','초기화','light'))
  case '초기화':return display('체험 기록을 지울까요?',info('현재 탭의 목업에서 입력한 모든 기록이 지워집니다.')+primary('지우기','초기화 실행'))
@@ -611,7 +693,14 @@ function showScreen(k){
  case '전문 간병인 요청':return professional()
  case '동행 매니저 요청':return accompany()
  case '전문 간병인 등록':case '동행 매니저 등록':return worker(k.slice(0,-3))
- case '간편 전화등록':return display('간편 전화등록 서비스 이용 안내','<p>모바일로 작성하기 어려운 경우 전화로 신청을 도와드립니다.</p>'+summary('월~금','09:00 – 22:00')+summary('토·일 및 공휴일','09:00 – 18:00')+info('통화 중 잘못 전달된 정보가 없는지 신청 후 확인해 주세요. 원본 서비스는 간병인 실명 확인과 소득자료 제출을 위해 주민등록번호 수집을 안내합니다.')+hint('화면 체험용입니다. 실제 동의나 전화 연결은 이루어지지 않습니다.')+'<label class="check"><input type="checkbox">위 내용을 확인했습니다.</label><button class="primary" data-go="상담 연결" disabled>동의하고 전화연결 체험</button>',s=>s.querySelector('input').onchange=e=>s.querySelector('.primary').disabled=!e.target.checked)
+ case '간편 전화등록':return phoneBooking()
+ case '전화 상담 예약':return scheduleCallback()
+ case '상담 취소 확인':return display('예약을 취소할까요?',hint(phoneHint)+primary('예약 취소 확정','상담 취소')+'<button type="button" class="light" data-back>예약 유지</button>')
+ case '상담 취소':
+  delete pageState.callback
+  persist()
+  stack=[]
+  return display('예약 취소 완료',info('체험용 전화 상담 예약을 취소했습니다.')+primary('다시 예약하기','간편 전화등록'))
  case '간병일지 작성':return diary()
  case '인증':return form('인증번호 확인',hint('문자 발송 없이 체험용 번호 123456을 사용합니다.'),field('code','인증번호','123456','text','pattern="123456" maxlength="6"'),'확인하고 일지 작성',()=>openPage('일지 쓰기'),display)
  case '일지 쓰기':return logForm()
@@ -620,12 +709,21 @@ function showScreen(k){
  case '청구 시작하기':return claim()
  case '청구 내역 조회하기':return pageContent(k,(pageState.claims.map(v=>info(one(v.date)+' · 전송 예시\n'+one(v.companies.join(', '))+' · '+one(v.kind))).join('')||info('청구 내역이 없습니다.'))+primary('청구 시작하기'))
  case '설계사 전용':return pageContent(k,hint('설계사 권한이 필요한 화면입니다. 아래는 서류 준비와 서명 요청을 위한 예시입니다.')+btn('청구 서류 준비','청구 시작하기')+btn('서명 요청 체험','서명 요청')+btn('청구 내역 조회하기'))
- case '서명 요청':return complete('서명 요청 예시','고객에게 전송할 요청서를 준비했습니다.')
+ case '서명 요청':return form('서명 요청',hint('예시 고객에게 보낼 서류를 선택하세요. 실제 전송은 이루어지지 않습니다.')+
+  summary('고객','김예시 · 010-0000-0000'),select('document','요청 서류',['보험금 청구서','개인정보 처리 동의서','위임장']),'요청서 미리보기',v=>{
+   display('서명 요청 미리보기',info('김예시 님, '+one(v.document)+' 내용을 확인하고 서명해 주세요.')+primary('요청 보내기 체험','서명 요청 완료')+
+    '<button type="button" class="light" data-back>서류 다시 선택</button>')
+  },display)
+ case '서명 요청 완료':return complete('서명 요청 예시 완료','고객 서명 요청 과정을 마쳤습니다.','설계사 전용','설계사 화면으로')
  case '로그인':return loginModal()
  case '회원가입':return display(k,hint('실제 비밀번호나 개인정보를 받지 않습니다. 예시 회원으로 체험하세요.')+info('김가온 · 일반 회원\n휴대폰 010-0000-0000')+primary('회원가입 체험','회원 시작')+btn('로그인'))
  case '회원 시작':pageState.logged=true;persist();accountUI();panel.close();return
  case '로그아웃':pageState.logged=false;persist();accountUI();panel.close();return
- case '마이페이지':if(!pageState.logged)return openPage('로그인',true);return display(k,info('김가온 · 예시 회원\n신청 '+pageState.requests.length+'건')+list(['가족 간병인 신청 현황','전문 간병인 요청 현황','동행 매니저 요청 현황'])+btn('작성한 간병일지','일지 목록')+btn('청구 내역 조회하기')+pageState.workers.map(t=>summary(t,'등록 예시 완료')).join('')+btn('로그아웃','로그아웃','light'))
+ case '마이페이지':if(!pageState.logged)return openPage('로그인',true);return display(k,info('김가온 · 예시 회원\n신청 '+pageState.requests.length+'건')+list(['가족 간병인 신청 현황','전문 간병인 요청 현황','동행 매니저 요청 현황'])+btn('작성한 간병일지','일지 목록')+btn('청구 내역 조회하기')+btn(pageState.callback?'전화 상담 예약 내역':'전화 상담 예약','간편 전화등록')+btn('내 문의 내역')+pageState.workers.map(t=>summary(t,'등록 예시 완료')).join('')+btn('로그아웃','로그아웃','light'))
+ case '내 문의 내역':{
+  const posts=pageState.questions.filter(q=>q.category!=='이용 리뷰')
+  return display(k,posts.map(q=>'<h3>'+one(q.category)+'</h3>'+info(one(q.text))).join('')||info('아직 등록한 문의가 없습니다.'))
+ }
  case '공지사항':{
   const rows=notices.map(([t,d,h],i)=>btn('<div>'+t+'<small>'+d+' · 조회 '+h+'</small></div>','공지'+i)).join('')
   return pageContent(k,'<label>공지 검색<input type="search" placeholder="제목을 입력하세요"></label><div class="list">'+rows+'</div><p hidden>일치하는 공지가 없습니다.</p>',s=>{
@@ -640,15 +738,19 @@ function showScreen(k){
   })
  }
  case '자료실':return pageContent(k,resources.map(([t],i)=>btn(t,'자료'+i)).join(''))
- case '영상0':case '영상1':return guide(k==='영상1')
- case '상담 연결':return display(k,hint('케어헬퍼 공개 연락처 예시입니다. 실제 전화는 걸리지 않습니다.')+summary('고객센터','1866-1004')+list(['간편 전화등록','회원 문의','카톡 상담']))
- case '카톡 상담':return display(k,hint('카카오톡 채널 상담 미리보기입니다. 외부로 연결되지 않습니다.')+info('어떤 도움이 필요하신가요?')+list(['원격일지작성','간병인 요청','보험금 청구하기','회원 문의']))
- case '원격일지작성':return display(k,info('간병인 본인이 채널에서 원격 지원을 요청합니다. 별도 설치 없이 휴대폰으로 도움을 받을 수 있습니다.')+primary('간병일지 작성'))
+ case '상담 연결':return display(k,hint(phoneHint)+phoneHours()+primary(pageState.callback?'예약 내역 확인':'전화 상담 예약하기','간편 전화등록')+list(['회원 문의','카톡 상담']))
+ case '카톡 상담':return chat()
  case '지점 신청':return form('지점 신청서',hint(),[1,2,3].map((x,i)=>field('region'+x,x+'지망 지역',['서울','경기','인천'][i])).join('')+info('김가온 · 010-0000-0000 · 예시 회원')+field('address','거주지','서울')+field('job','현재 직업','간병인')+area('자기소개 및 신청 동기','지역에서 돌봄을 지원하고 싶습니다.'),'신청서 제출 체험',()=>complete('지점 신청 예시 완료','신청 내용을 확인했습니다.'))
  case '이용 리뷰':case '회원 문의':case '손해사정 문의':{
   const review=k==='이용 리뷰'
-  const posts=pageState.questions.filter(q=>q.category===k).map(q=>info(one(q.text))).join('')
-  return form(k,hint()+posts+(review?info('예시 후기 · 가족 간병 신청부터 일지 작성까지 한곳에서 확인했어요.'):''),area(review?'후기 작성':'문의 내용'),review?'후기 등록':'문의 등록',v=>{pageState.questions.unshift({category:k,text:v.text});persist();openPage(k,true)},review?pageContent:display)
+  const posts=pageState.questions.filter(q=>q.category===k).map(q=>info((review?'내 후기':'내 문의')+' · '+one(q.text))).join('')
+  return form(k,hint()+posts+(review?info('예시 후기 · 가족 간병 신청부터 일지 작성까지 한곳에서 확인했어요.'):''),area(review?'후기 작성':'문의 내용'),review?'후기 등록':'문의 등록',v=>{
+   pageState.questions.unshift({category:k,text:v.text})
+   persist()
+   if(review)return openPage(k,true)
+   stack=[]
+   display('문의 등록 완료',hint('문의는 현재 탭에만 저장됩니다.')+info(one(v.text))+primary('문의 내역 보기','내 문의 내역'))
+  },review?pageContent:display)
  }
  default:throw Error('연결되지 않은 메뉴 '+k)
  }
