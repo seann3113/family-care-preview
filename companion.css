@@ -12,7 +12,7 @@
 .v4 .brand{font-size:clamp(20px,1.6cqi,24px)}
 .v4 header nav>*{font-size:clamp(15px,1.2cqi,17px)}
 .v4 header nav svg{display:none}
-.v4 header nav>:nth-child(n+5){color:var(--ink);font-weight:630}
+.v4 header nav>:nth-child(n+4){color:var(--ink);font-weight:630}
 .v4 .utilities{display:flex;align-items:center;gap:12px}
 .v4 .signin{gap:8px}
 .v4 .signin b{flex:none;height:44px;border-radius:24px;background:var(--soft);color:var(--accent);padding-inline:20px;white-space:nowrap;font-size:15px}

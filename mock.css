@@ -83,7 +83,7 @@ body.fit .foot{display:none}
 .site header [aria-expanded=true]{color:var(--accent)}
 .site header nav b svg{transition:transform .18s}
 .site header nav b[aria-expanded=true] svg{transform:rotate(180deg);color:inherit}
-body{--menu-columns:1.42fr 1fr 1fr 1fr 1.18fr 1fr}
+body{--menu-columns:1.34fr 1fr 1fr 1.16fr 1fr}
 .site header nav{
  grid-template-columns:var(--menu-columns);gap:0;
  align-self:stretch;align-items:stretch
@@ -106,8 +106,6 @@ body:has(#header-dropdown.mega:not([hidden]))::before{opacity:.3;pointer-events:
 }
 @keyframes unfold{from{opacity:0;transform:translateY(-7px)}}
 #header-dropdown section{padding:4px 8px;min-width:0}
-#header-dropdown[aria-label="전체 메뉴"] section:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--cols),1fr);border-top:1px solid var(--line);padding-top:14px}
-#header-dropdown section:last-child h2{grid-column:1/-1}
 #header-dropdown h2{display:block;font-size:14px;line-height:1.5;font-weight:740;color:var(--accent);padding:5px 10px 9px}
 #header-dropdown :is(button,a){display:block;width:100%;font-size:15px;text-align:left;padding:9px 10px;border-radius:8px;font-weight:540}
 #header-dropdown :is(button,a):hover,#header-dropdown :is(button,a):focus-visible{background:var(--soft);color:var(--accent)}
@@ -214,10 +212,6 @@ body.inside{background:var(--surface)}
 #care-page .sheet h3{font-size:20px}
 #care-page .sheet h3:first-child{margin-top:0}
 #care-page .center-banner{display:flex;align-items:center;min-height:190px;padding:5%;border-radius:14px;background:linear-gradient(90deg,var(--banner-veil),transparent 80%),url(assets/4.png) center 38%/cover;color:var(--paper);font-size:clamp(22px,2vw,30px);font-weight:720;letter-spacing:-.02em}
-#care-page .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#care-page .products .row{padding:18px 22px}
-#care-page .products small{margin:0 0 6px}
-#care-page .products strong{display:block;color:var(--accent);margin-top:14px}
 #care-page .summary{padding:5px 0 0;border-top:0}
 #care-page .summary+.summary{border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:900px){
@@ -232,7 +226,7 @@ body.inside{background:var(--surface)}
  #care-page .sheet{gap:16px;padding:20px}
 }
 @media(max-width:620px){
- #care-page .pairs,#care-page .products{grid-template-columns:1fr}
+ #care-page .pairs{grid-template-columns:1fr}
  #care-page .center-banner{min-height:144px;align-items:flex-end;font-size:20px}
  #care-page .primary,#care-page .sheet>.light{width:100%}
  #care-page .tags{gap:6px}
@@ -279,7 +273,6 @@ body:not(.fit) .foot{padding:20px 0 0;margin:36px auto 4px;width:min(92%,1392px)
  #care-page .page-menu li{flex:none}
  #care-page .sheet{padding:16px}
  #care-page :is(.hint,.info){font-size:14px}
- #care-page .products .row{padding:14px}
  #care-page .sheet .list .row{padding-inline:4px}
  #care-page .tags{gap:8px}
 }

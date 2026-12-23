@@ -45,7 +45,7 @@ h2{font-size:21px;font-weight:700}
 .site header nav{flex:1;display:grid}
 .site header nav>*{gap:6px;font-weight:630;font-size:clamp(15px,1.3cqi,18px);white-space:nowrap}
 .site header nav svg{color:var(--muted);width:15px}
-.site header nav>:nth-child(n+5){font-weight:540;color:var(--muted)}
+.site header nav>:nth-child(n+4){font-weight:540;color:var(--muted)}
 .headicons{gap:4px}
 .headicons button,.menu{width:44px;height:44px;justify-content:center;border-radius:50%}
 .headicons svg,.menu svg{width:24px;height:24px}
@@ -123,6 +123,7 @@ h2{font-size:21px;font-weight:700}
 .site :is(.login,.signin) b:first-child:hover{filter:brightness(.88)}
 .site :is(.login,.signin) b+b:hover{background:var(--soft)}
 .resources{justify-content:space-between;text-align:center;border-top:1px solid var(--line);padding-top:20px;font-size:14px;font-weight:580}
+.resources>div{flex:1;min-width:0}
 .resources i{width:40px;height:40px;margin:0 auto 6px}
 .resources i svg{width:21px;height:21px}
 .resources>div:last-child i{background:var(--chat);color:var(--chat-ink)}

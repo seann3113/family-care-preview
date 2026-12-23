@@ -9,7 +9,7 @@ const groups={
  '전문 간병인':['전문 간병인 요청 현황','전문 간병인 요청','전문 간병인 등록'],
  '동행 매니저':['동행 매니저 요청 현황','동행 매니저 요청','동행 매니저 등록'],
  '알림게시판':['공지사항','자료실'],
- '고객의 소리':['이용 리뷰','포인트 사용 후기','회원 문의','손해사정 문의','지점 신청'],
+ '고객의 소리':['이용 리뷰','회원 문의','손해사정 문의','지점 신청'],
  '빠른 고객지원':['상담 연결','카톡 상담'],
  '센터 안내':['회사 소개','제휴 안내','서비스 소개']
 }
@@ -27,9 +27,8 @@ const heroSlides=[
  ['병원에 가는 길도<br>함께합니다','출발지와 병원, 시간을 정해 동행을 요청하세요.','동행 매니저 요청','동행 매니저 요청'],
  ['필요한 시간에<br>전문 간병인과 함께','환자 상태와 필요한 돌봄을 알려주세요.','전문 간병인 요청','전문 간병인 요청'],
  ['전화로 간편하게<br>간병 신청하기','상담원과 통화하며 신청서를 작성할 수 있습니다.','전화등록 안내','간편 전화등록'],
- ['쌓인 포인트로<br>마음을 전하세요','포인트샵에서 생활용품과 선물을 둘러보세요.','포인트샵 보기','포인트샵']
 ]
-const pageState={logged:false,requests:[],notes:[],claims:[],questions:[],workers:[],points:1000}
+const pageState={logged:false,requests:[],notes:[],claims:[],questions:[],workers:[]}
 const uid='care-demo-v1'
 try{Object.assign(pageState,JSON.parse(sessionStorage.getItem(uid)||'{}'))}catch{}
 function persist(){try{sessionStorage.setItem(uid,JSON.stringify(pageState))}catch{}}
@@ -45,7 +44,7 @@ function bind(el,key){
 const canvas=document.createElement('div')
 canvas.className='canvas'
 site.before(canvas)
-canvas.append(site,$('.foot'))
+canvas.append(site,$('.requirements'),$('.foot'))
 const fitButton=document.createElement('button')
 fitButton.id='fit'
 $('#fold').before(fitButton)
@@ -93,13 +92,12 @@ function menuGroups(name){
   ...groups,
   '회원 메뉴':pageState.logged?['마이페이지','로그아웃']:['로그인','회원가입'],
   '빠른 이용':quick,
-  '포인트샵':shopCategories,
   '제휴 안내':['제휴처 목록','지점 신청','회원 문의'],
   '서비스 소개':['서비스 이용 안내','간병인 요청','간편 전화등록','간병일지 작성','보험금 청구하기']
  }
  const mega=menuTitles.includes(name)
  const titles=mega?menuTitles:name==='계정'?['회원 메뉴']:
-  ['회원 메뉴','센터 안내',...services,'빠른 이용',...help,'포인트샵']
+  ['회원 메뉴','센터 안내',...services,'빠른 이용',...help]
  const columns={'서비스 현황':services,'고객센터':help,'회사소개':['센터 안내']}
  const links={'제휴처 목록':'제휴 안내','서비스 이용 안내':'서비스 소개'}
  dropdown.classList.toggle('mega',mega)
@@ -211,7 +209,7 @@ document.addEventListener('focusin',dismissMenu)
 canvas.addEventListener('scroll',()=>closeMenu())
 addEventListener('resize',()=>closeMenu())
 all('.action,.shortcuts article').forEach((e,i)=>bind(e,quick[i]))
-all('.resources>div').forEach((e,i)=>bind(e,['포인트샵','이용 리뷰','상담 연결','카톡 상담'][i]))
+all('.resources>div').forEach((e,i)=>bind(e,['이용 리뷰','상담 연결','카톡 상담'][i]))
 all('.clip,.clips article').forEach((e,i)=>bind(e,'영상'+i))
 all('.entry').forEach((e,i)=>{
  const [title,date,count]=notices[i];e.childNodes.forEach(node=>{if(node.nodeType===3&&node.textContent.trim())node.nodeValue=title})
@@ -226,7 +224,7 @@ function accountUI(){
  const logged=pageState.logged
  if(logged){
   greet.querySelector('h2').textContent='김가온 님'
-  greet.querySelector('p').textContent='보유 포인트 '+pageState.points.toLocaleString()+' P · 신청 현황 '+pageState.requests.length+'건'
+  greet.querySelector('p').textContent='신청 현황 '+pageState.requests.length+'건'
   account.children[0].textContent='마이페이지';account.children[1].textContent='로그아웃'
  }
  bind(greet,'계정');for(const b of account.children)bind(b,b.textContent)
@@ -243,7 +241,7 @@ pager.setAttribute('role','group')
 pager.setAttribute('aria-label','배너 조작')
 headline.setAttribute('aria-live','polite')
 hero.append(pager)
-pager.innerHTML='<button aria-label="이전 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><b>01</b><span class="track"></span>06<button aria-label="다음 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button class="pause">▶</button>'
+pager.innerHTML='<button aria-label="이전 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><b>01</b><span class="track"></span>'+String(heroSlides.length).padStart(2,'0')+'<button aria-label="다음 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button class="pause">▶</button>'
 function slide(n){
  current=(n+heroSlides.length)%heroSlides.length
  const [h,p,label,key]=heroSlides[current]
@@ -251,8 +249,8 @@ function slide(n){
  headline.innerHTML=current?h:initial
  description.textContent=current?p:initialDescription
  actions[0].firstChild.nodeValue=label+' ';bind(actions[0],key)
- pager.querySelector('b').textContent='0'+(current+1)
- pager.style.setProperty('--progress',((current+1)*100/6)+'%')
+ pager.querySelector('b').textContent=String(current+1).padStart(2,'0')
+ pager.style.setProperty('--progress',((current+1)*100/heroSlides.length)+'%')
 }
 function cycle(on){
  clearInterval(bannerTimer);cycling=on
@@ -399,8 +397,6 @@ function claim(step=0,v={}){
   complete('청구 준비 완료','청구 내역에서 선택한 보험사를 확인할 수 있습니다.','청구 내역 조회하기','청구 내역 보기')
  })
 }
-const catalog=[
- ['전통다과','금귤정과 선물 세트',33000],['농수산물','벌교 새꼬막 3kg',31000],['농수산물','전라도 포기김치 3kg',21800],['꽃배달','햇살 한가득 꽃바구니',65000],['네오플램','사각 에그롤 팬',24000],['기프티콘','커피 교환권',4500],['주방가전','스테인리스 전기주전자 1.5L',39900],['주방용품','사파이어 화이트 팬 2종',53000]]
 const resources=[
  ['간병일지 작성 방법','간병인 확인을 마친 뒤 해당 날짜를 선택합니다. 간병 시간과 돌봄 내용을 작성하고 저장하세요.','간병일지 작성'],
  ['간병일지 수정 방법','작성한 간병일지 목록에서 날짜를 선택한 뒤 기존 내용을 수정하고 저장하세요.','일지 목록'],
@@ -411,11 +407,9 @@ page.id='care-page'
 page.hidden=true
 site.after(page)
 const homeTitle=document.title
-const shopCategories=['추천 상품',...new Set(catalog.map(p=>p[0]))]
 const sections={
  '서비스 현황':[...groups['가족 간병인'],...groups['전문 간병인'],...groups['동행 매니저']],
  '고객센터':[...groups['알림게시판'],...groups['고객의 소리'],...groups['빠른 고객지원']],
- '포인트샵':shopCategories,
  '회사소개':groups['센터 안내'],
  '간병 서비스':['간병인 요청','간편 전화등록','간병일지 작성','일지 목록','보험금 청구하기','청구 내역 조회하기','설계사 전용']
 }
@@ -463,8 +457,7 @@ function renderRoute(keepDialog=false){
   document.title=homeTitle
   return
  }
- if(shopCategories.includes(route))shop(route)
- else showScreen(route)
+ showScreen(route)
 }
 function navigate(k){
  if(location.hash===routeHash(k))renderRoute()
@@ -499,17 +492,6 @@ function pageContent(title,content,init){
  rail.scrollLeft=current.offsetLeft-(rail.clientWidth-current.offsetWidth)/2
 }
 addEventListener('hashchange',()=>renderRoute())
-function shop(filter){
- const products=catalog.map(([c,t,p],i)=>filter==='추천 상품'||c===filter
-  ?btn('<div><small>'+c+'</small>'+t+'<strong>'+p.toLocaleString()+'원</strong></div>','상품'+i):'').join('')
- pageContent(filter,hint('보유 '+pageState.points.toLocaleString()+' P · 상품과 가격은 목업용 예시입니다.')+'<div class="products">'+products+'</div>')
-}
-function product(i){
- const [c,t,p]=catalog[i]
- form(t,hint('실제 구매나 결제는 진행되지 않습니다.'),summary(c,p.toLocaleString()+'원')+field('qty','수량',1,'number','min="1" max="10"')+field('point','사용할 포인트',0,'number','min="0" max="'+pageState.points+'"')+'<div id="total"></div>','주문 체험',v=>{pageState.points-=Number(v.point);complete('주문 예시 완료','실제 상품은 배송되지 않습니다.',route,'쇼핑 계속하기')},display)
- const update=()=>{$('#total').innerHTML=summary('결제 예정 금액',Math.max(0,p*$('[name=qty]').value-$('[name=point]').value).toLocaleString()+'원')}
- all('#panel input').forEach(e=>e.oninput=update);update()
-}
 function guide(which){
  const steps=which?[['간병인 확인','간병인 정보를 확인하고 휴대폰 인증을 진행합니다.'],['간병 내용 기록','날짜와 시작·종료 시간을 정하고 돌봄 내용을 작성합니다.'],['일지 저장','저장한 뒤 목록에서 날짜별 기록을 확인합니다.']]:[['신규등록','간병인 요청에서 가족 또는 지인간병 신청을 선택합니다.'],['보험사 선택','가입한 간병보험사를 찾고 선택 완료를 누릅니다.'],['신청 현황','신청 내용을 확인하고 서비스 현황에서 진행 상태를 조회합니다.']]
  let i=0
@@ -563,7 +545,6 @@ function loginModal(){
 }
 function openPage(k,reset=false){
  if(k==='홈'){navigate('');return}
- if(k==='포인트샵')k='추천 상품'
  if(routes.has(k))return navigate(k)
 
  if(panel.open&&currentView&&!reset)stack.push(currentView)
@@ -575,7 +556,6 @@ function showScreen(k){
   const [title,date,hits,body,to]=notices[Number(k.slice(2))]
   return pageContent(title,'<p class="fine">관리자 · '+date+' · 조회 '+hits+'</p><p>'+body+'</p>'+primary(to)+btn('공지사항 목록','공지사항','light'))
  }
- if(/^상품\d+$/.test(k))return product(+k.slice(2))
  if(/^수정\d+$/.test(k)){steps.push(()=>showScreen('일지 목록'));return logForm(+k.slice(2))}
  if(/^자료\d+$/.test(k)){const [title,text,to]=resources[+k.slice(2)];return pageContent(title,info(text)+primary(to))}
  if(k.endsWith(' 현황')&&k!=='서비스 현황')return historyView(k.replace(/ (신청|요청) 현황/,''))
@@ -584,7 +564,7 @@ function showScreen(k){
  case '서비스 현황':return display(k,cards(Object.keys(groups).slice(0,3)))
  case '고객센터':return display(k,cards(['알림게시판','고객의 소리','빠른 고객지원']))
  case '회사소개':return display(k,cards(['센터 안내']))
- case '회사 소개':case '서비스 소개':return pageContent(k,'<div class="center-banner">가족간병지원센터</div><p>가족과 지인의 간병 신청부터 전문 간병인 매칭, 병원 동행까지 필요한 돌봄을 연결합니다.</p>'+info('환자 상태와 시간에 맞춘 매칭\n간병인 일정과 신청 내역 확인\n간병일지 작성과 보험 청구 서류 준비\n상담과 이용 후기, 포인트 혜택')+list(['서비스 현황','상담 연결','제휴 안내']))
+ case '회사 소개':case '서비스 소개':return pageContent(k,'<div class="center-banner">가족간병지원센터</div><p>가족과 지인의 간병 신청부터 전문 간병인 매칭, 병원 동행까지 필요한 돌봄을 연결합니다.</p>'+info('환자 상태와 시간에 맞춘 매칭\n간병인 일정과 신청 내역 확인\n간병일지 작성과 보험 청구 서류 준비\n상담과 이용 후기')+list(['서비스 현황','상담 연결','제휴 안내']))
  case '제휴 안내':return pageContent(k,hint('케어헬퍼 제휴 목록을 참고한 예시입니다.')+['STCO','최고집','바른정비','네일어그','더케이모터스','SK 공식인증 조앤대리점','춘향전','원주광택','커피베르','원가해물순두부'].map((t,i)=>summary(i===3?'순천시':i===4?'수원시':'원주시',t)).join('')+primary('지점 신청'))
  case '이용약관':case '개인정보처리방침':return display(k,hint(mock)+info('이 목업은 예시 데이터로 동작합니다. 입력한 기록은 브라우저 탭에서만 유지하며 실제 계정, 인증, 계약, 보험 청구 또는 결제에 사용하지 않습니다.')+btn('체험 기록 초기화','초기화','light'))
  case '초기화':return display('체험 기록을 지울까요?',info('현재 탭의 목업에서 입력한 모든 기록이 지워집니다.')+primary('지우기','초기화 실행'))
@@ -595,7 +575,7 @@ function showScreen(k){
  case '전문 간병인 요청':return professional()
  case '동행 매니저 요청':return accompany()
  case '전문 간병인 등록':case '동행 매니저 등록':return worker(k.slice(0,-3))
- case '간편 전화등록':return display('간편 전화등록 서비스 이용 안내','<p>모바일로 작성하기 어려운 경우 전화로 신청을 도와드립니다.</p>'+summary('월~금','09:00 – 22:00')+summary('토·일 및 공휴일','09:00 – 18:00')+info('통화 중 잘못 전달된 정보가 없는지 신청 후 확인해 주세요. 전화 등록은 포인트 지급 대상에서 제외됩니다. 원본 서비스는 간병인 실명 확인과 소득자료 제출을 위해 주민등록번호 수집을 안내합니다.')+hint('화면 체험용입니다. 실제 동의나 전화 연결은 이루어지지 않습니다.')+'<label class="check"><input type="checkbox">위 내용을 확인했습니다.</label><button class="primary" data-go="상담 연결" disabled>동의하고 전화연결 체험</button>',s=>s.querySelector('input').onchange=e=>s.querySelector('.primary').disabled=!e.target.checked)
+ case '간편 전화등록':return display('간편 전화등록 서비스 이용 안내','<p>모바일로 작성하기 어려운 경우 전화로 신청을 도와드립니다.</p>'+summary('월~금','09:00 – 22:00')+summary('토·일 및 공휴일','09:00 – 18:00')+info('통화 중 잘못 전달된 정보가 없는지 신청 후 확인해 주세요. 원본 서비스는 간병인 실명 확인과 소득자료 제출을 위해 주민등록번호 수집을 안내합니다.')+hint('화면 체험용입니다. 실제 동의나 전화 연결은 이루어지지 않습니다.')+'<label class="check"><input type="checkbox">위 내용을 확인했습니다.</label><button class="primary" data-go="상담 연결" disabled>동의하고 전화연결 체험</button>',s=>s.querySelector('input').onchange=e=>s.querySelector('.primary').disabled=!e.target.checked)
  case '간병일지 작성':return diary()
  case '인증':return form('인증번호 확인',hint('문자 발송 없이 체험용 번호 123456을 사용합니다.'),field('code','인증번호','123456','text','pattern="123456" maxlength="6"'),'확인하고 일지 작성',()=>openPage('일지 쓰기'),display)
  case '일지 쓰기':return logForm()
@@ -609,7 +589,7 @@ function showScreen(k){
  case '회원가입':return display(k,hint('실제 비밀번호나 개인정보를 받지 않습니다. 예시 회원으로 체험하세요.')+info('김가온 · 일반 회원\n휴대폰 010-0000-0000')+primary('회원가입 체험','회원 시작')+btn('로그인'))
  case '회원 시작':pageState.logged=true;persist();accountUI();panel.close();return
  case '로그아웃':pageState.logged=false;persist();accountUI();panel.close();return
- case '마이페이지':if(!pageState.logged)return openPage('로그인',true);return display(k,info('김가온 · 예시 회원\n보유 포인트 '+pageState.points.toLocaleString()+' P · 신청 '+pageState.requests.length+'건')+list(['가족 간병인 신청 현황','전문 간병인 요청 현황','동행 매니저 요청 현황'])+btn('작성한 간병일지','일지 목록')+btn('청구 내역 조회하기')+pageState.workers.map(t=>summary(t,'등록 예시 완료')).join('')+btn('로그아웃','로그아웃','light'))
+ case '마이페이지':if(!pageState.logged)return openPage('로그인',true);return display(k,info('김가온 · 예시 회원\n신청 '+pageState.requests.length+'건')+list(['가족 간병인 신청 현황','전문 간병인 요청 현황','동행 매니저 요청 현황'])+btn('작성한 간병일지','일지 목록')+btn('청구 내역 조회하기')+pageState.workers.map(t=>summary(t,'등록 예시 완료')).join('')+btn('로그아웃','로그아웃','light'))
  case '공지사항':{
   const rows=notices.map(([t,d,h],i)=>btn('<div>'+t+'<small>'+d+' · 조회 '+h+'</small></div>','공지'+i)).join('')
   return pageContent(k,'<label>공지 검색<input type="search" placeholder="제목을 입력하세요"></label><div class="list">'+rows+'</div><p hidden>일치하는 공지가 없습니다.</p>',s=>{
@@ -629,10 +609,10 @@ function showScreen(k){
  case '카톡 상담':return display(k,hint('카카오톡 채널 상담 미리보기입니다. 외부로 연결되지 않습니다.')+info('어떤 도움이 필요하신가요?')+list(['원격일지작성','간병인 요청','보험금 청구하기','회원 문의']))
  case '원격일지작성':return display(k,info('간병인 본인이 채널에서 원격 지원을 요청합니다. 별도 설치 없이 휴대폰으로 도움을 받을 수 있습니다.')+primary('간병일지 작성'))
  case '지점 신청':return form('지점 신청서',hint(),[1,2,3].map((x,i)=>field('region'+x,x+'지망 지역',['서울','경기','인천'][i])).join('')+info('김가온 · 010-0000-0000 · 예시 회원')+field('address','거주지','서울')+field('job','현재 직업','간병인')+area('자기소개 및 신청 동기','지역에서 돌봄을 지원하고 싶습니다.'),'신청서 제출 체험',()=>complete('지점 신청 예시 완료','신청 내용을 확인했습니다.'))
- case '이용 리뷰':case '포인트 사용 후기':case '회원 문의':case '손해사정 문의':{
-  const review=k.includes('리뷰')||k.includes('후기')
+ case '이용 리뷰':case '회원 문의':case '손해사정 문의':{
+  const review=k==='이용 리뷰'
   const posts=pageState.questions.filter(q=>q.category===k).map(q=>info(one(q.text))).join('')
-  return form(k,hint()+posts+(review?info(k==='이용 리뷰'?'예시 후기 · 가족 간병 신청부터 일지 작성까지 한곳에서 확인했어요.':'예시 후기 · 모은 포인트로 부모님께 꽃바구니를 보냈어요.'):''),area(review?'후기 작성':'문의 내용'),review?'후기 등록':'문의 등록',v=>{pageState.questions.unshift({category:k,text:v.text});persist();openPage(k,true)},review?pageContent:display)
+  return form(k,hint()+posts+(review?info('예시 후기 · 가족 간병 신청부터 일지 작성까지 한곳에서 확인했어요.'):''),area(review?'후기 작성':'문의 내용'),review?'후기 등록':'문의 등록',v=>{pageState.questions.unshift({category:k,text:v.text});persist();openPage(k,true)},review?pageContent:display)
  }
  default:throw Error('연결되지 않은 메뉴 '+k)
  }
