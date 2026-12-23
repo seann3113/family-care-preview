@@ -27,7 +27,6 @@
 }
 .v4 .hero:after{inset:0 0 -60px;height:auto;background:var(--warm);z-index:-1;box-shadow:0 0 0 60cqi var(--warm);clip-path:inset(0 -60cqi)}
 .v4 .copy{padding:8px 12px 68px 0}
-.v4 .alt h1{font-size:clamp(32px,3.4cqi,50px)}
 .v4 h1{font-size:clamp(40px,4.18cqi,64px);font-weight:690;letter-spacing:-.04em;line-height:1.2}
 .v4 h1 strong{color:var(--accent);font-weight:inherit}
 .v4 .heart{display:inline-block;vertical-align:baseline;color:var(--b);width:1.04em;margin-left:.15em;transform:rotate(-6deg)}
@@ -149,7 +148,6 @@ body.fit .v4 .entry{min-height:44px}
  .v4 .counts{font-size:13px}
  .v4 .counts b{display:block;margin:0}
  .v4 .entry em{display:block}
- .v4 .alt h1{font-size:clamp(28px,3.6cqi,32px)}
 }
 @container (max-width:700px){
  .v4 :is(header,.hero,.quick,.below,.account){width:calc(100% - 40px)}
@@ -206,7 +204,6 @@ body.fit .v4 .entry{min-height:44px}
 @container (max-width:340px){
  .v4 .shortcuts article i,.v4 .shortcuts i svg{width:22px;height:22px}
  .v4 .brand{font-size:15px}
- .v4 .alt h1{font-size:26px}
  .v4 .quick .shortcuts article{gap:4px}
  .v4 .quick .shortcuts p{font-size:12px}
  .v4 .signin b{padding-inline:6px}

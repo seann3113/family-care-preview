@@ -76,8 +76,14 @@ h2{font-size:21px;font-weight:700}
 .site :is(.buttons,.ctas) b:first-child:hover{box-shadow:0 0 0 4px var(--frost)}
 .site :is(.buttons,.ctas) b+b:hover{border-color:currentColor;background:var(--forest)}
 .site :is(.words,.copy) svg:not(h1 svg){width:18px;height:18px}
-.site .alt :is(.ctas,.buttons) b+b{display:none}
-.site .alt :is(.words,.copy){animation:arrive .22s ease-out}
+.banner-photo{transition:opacity .55s ease-in-out;pointer-events:none}
+.banner-photo[aria-hidden=true]{opacity:0}
+.banner-lines{display:grid}
+.banner-lines>span{grid-area:1/1;min-width:0}
+.banner-lines>span[aria-hidden=true]{visibility:hidden}
+.banner-lines>span[aria-hidden=false]{animation:arrive .32s ease-out}
+.banner-lines strong{font-weight:inherit}
+.site :is(.forest,.hero)>img[src$="banner-escort.webp"]{object-position:60% 14%}
 .site .pager{
  position:absolute;bottom:20px;right:20px;gap:6px;padding:0 4px;min-height:44px;
  color:var(--paper);background:var(--shade);border-radius:28px;font-size:14px;font-variant-numeric:tabular-nums
@@ -251,13 +257,13 @@ h2{font-size:21px;font-weight:700}
   padding:clamp(164px,43cqi,232px) 20px 72px;min-height:0;--overlay:var(--mobile-cover)
  }
  .site .top :is(.hero,.forest)>img,.site .forest>img{height:clamp(220px,59cqi,316px);object-position:80% 26%;mask-image:linear-gradient(to bottom,var(--forest) 55%,transparent)}
+ .site .top :is(.hero,.forest)>img.banner-photo[src$=".webp"],.site .forest>img.banner-photo[src$=".webp"]{object-position:94% 23%}
  .site :is(.hero,.forest):after{height:clamp(220px,59cqi,316px)}
  .site .top h1,.site.v1 h1{font-size:clamp(26px,7.4cqi,36px);line-height:1.26}
  .site :is(.words,.copy) p,.site .top :is(.words,.copy) p{font-size:15px;margin:12px 0 20px;max-width:none;text-wrap:pretty}
  .site :is(.ctas,.buttons){gap:8px}
  .site :is(.ctas,.buttons) b{min-height:48px;gap:6px;font-size:15px;padding:8px 12px;flex:1;white-space:nowrap}
  .site :is(.ctas,.buttons) b:first-child{flex:1.12}
- .site .alt :is(.ctas,.buttons) b:first-child{flex:none;padding-inline:20px}
  .site :is(.ctas,.buttons) b+b svg{display:none}
  .site .top .pager,.site.v1 .pager{bottom:12px;left:8px;right:auto;background:transparent;gap:3px}
  .site.v1 .forest{padding-inline:24px}
@@ -302,4 +308,8 @@ h2{font-size:21px;font-weight:700}
  .site :is(.ctas,.buttons) b svg,.site .numbers sup,.site .counts small{display:none}
  .site .numbers,.site .counts{gap:4px;font-size:12px}
  .site :is(.numbers,.counts) b{font-size:16px}
+}
+
+@container (max-width:354px){
+ .site :is(.ctas,.buttons) b,.site :is(.ctas,.buttons) b+b{padding-inline:4px;gap:0}
 }

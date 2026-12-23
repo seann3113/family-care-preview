@@ -21,13 +21,6 @@ const notices=[
  ['전보험사 보험청구 지원 서비스 안내','2026.11.10',501,'간병보험 이외의 담보도 청구에 포함할 수 있도록 지원 범위가 넓어졌습니다. 청구 내역에서 보험사별 전송 상태를 확인하세요.','보험금 청구하기'],
  ['고객센터 대표번호 변경 안내','2026.11.02',463,'12월 1일부터 케어헬퍼 고객센터 대표번호가 1866-1004로 변경되었습니다. 원본 안내를 옮긴 예시로, 이 목업에서는 전화를 걸지 않습니다.','상담 연결']
 ]
-const heroSlides=[
- ['가장 가까운 사람을<br>돌보는 당신 곁에','가족 간병 신청부터 보험금 청구까지 함께합니다.','가족 간병인 신청','가족 간병인 신청'],
- ['오늘의 돌봄을<br>간병일지에 기록하세요','휴대폰으로 간병인을 확인하고 일지를 작성하세요.','간병일지 작성','간병일지 작성'],
- ['병원에 가는 길도<br>함께합니다','출발지와 병원, 시간을 정해 동행을 요청하세요.','동행 매니저 요청','동행 매니저 요청'],
- ['필요한 시간에<br>전문 간병인과 함께','환자 상태와 필요한 돌봄을 알려주세요.','전문 간병인 요청','전문 간병인 요청'],
- ['전화로 간편하게<br>간병 신청하기','상담원과 통화하며 신청서를 작성할 수 있습니다.','전화등록 안내','간편 전화등록'],
-]
 const pageState={logged:false,requests:[],notes:[],claims:[],questions:[],workers:[]}
 const uid='care-demo-v1'
 try{Object.assign(pageState,JSON.parse(sessionStorage.getItem(uid)||'{}'))}catch{}
@@ -230,38 +223,81 @@ function accountUI(){
  bind(greet,'계정');for(const b of account.children)bind(b,b.textContent)
 }
 accountUI()
-const hero=$('.forest,.hero'), headline=hero.querySelector('h1'), initial=headline.innerHTML
-const description=hero.querySelector('p'), initialDescription=description.textContent
+const hero=$('.forest,.hero')
+const headline=hero.querySelector('h1'), description=hero.querySelector('p')
 const actions=hero.querySelectorAll('.buttons b,.ctas b')
-bind(actions[1],'가족 간병인 신청 현황')
+const firstPhoto=hero.querySelector('img')
+const heroSlides=[
+ {title:headline.innerHTML, text:description.textContent, image:firstPhoto.getAttribute('src'),
+  alt:'숲길을 함께 걸으며 웃는 두 남성', primary:'가족 간병인 신청', secondary:'신청 현황 확인', history:'가족 간병인 신청 현황'},
+ {title:'오늘의 돌봄을<br><strong>간병일지에</strong>', text:'간병 시간과 돌봄 내용을 휴대폰으로 기록하세요.',
+  image:'assets/banner-diary.webp', alt:'소파에 앉아 함께 휴대폰을 보는 어머니와 딸',
+  primary:'간병일지 작성', secondary:'내 일지 보기', history:'일지 목록'},
+ {title:'병원 가는 길,<br><strong>함께 걸어요</strong>', text:'진료 일정에 맞춰 동행 매니저를 요청하세요.',
+  image:'assets/banner-escort.webp', alt:'병원에서 대화를 나누며 함께 걷는 어르신과 동행 매니저',
+  primary:'동행 매니저 요청', secondary:'요청 현황 확인', history:'동행 매니저 요청 현황'}
+]
+// Overlap the copy so a line break never moves the controls or the content below.
+headline.replaceChildren()
+description.replaceChildren()
+headline.classList.add('banner-lines')
+description.classList.add('banner-lines')
+const banners=heroSlides.map((data,i)=>{
+ const photo=i===0?firstPhoto:new Image()
+ if(i){
+  photo.src=data.image
+  firstPhoto.parentElement.append(photo)
+ }
+ photo.alt=data.alt
+ photo.className='banner-photo'
+ const title=document.createElement('span'), text=document.createElement('span')
+ title.innerHTML=data.title
+ text.textContent=data.text
+ headline.append(title)
+ description.append(text)
+ return [photo,title,text]
+})
 let current=0,cycling=false,bannerTimer
 const pager=hero.querySelector('.pager')||document.createElement('div')
 pager.className='pager'
 pager.setAttribute('role','group')
 pager.setAttribute('aria-label','배너 조작')
-headline.setAttribute('aria-live','polite')
+headline.setAttribute('aria-atomic','true')
 hero.append(pager)
 pager.innerHTML='<button aria-label="이전 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><b>01</b><span class="track"></span>'+String(heroSlides.length).padStart(2,'0')+'<button aria-label="다음 배너"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button class="pause">▶</button>'
 function slide(n){
  current=(n+heroSlides.length)%heroSlides.length
- const [h,p,label,key]=heroSlides[current]
- hero.classList.toggle('alt',current!==0)
- headline.innerHTML=current?h:initial
- description.textContent=current?p:initialDescription
- actions[0].firstChild.nodeValue=label+' ';bind(actions[0],key)
+ const data=heroSlides[current]
+ banners.forEach((elements,i)=>{
+  for(const el of elements)el.setAttribute('aria-hidden',String(i!==current))
+ })
+ actions[0].firstChild.nodeValue=data.primary+' '
+ actions[1].firstChild.nodeValue=data.secondary+' '
+ bind(actions[0],data.primary)
+ bind(actions[1],data.history)
  pager.querySelector('b').textContent=String(current+1).padStart(2,'0')
  pager.style.setProperty('--progress',((current+1)*100/heroSlides.length)+'%')
 }
 function cycle(on){
- clearInterval(bannerTimer);cycling=on
- const b=pager.querySelector('.pause');b.textContent=on?'Ⅱ':'▶';b.setAttribute('aria-label',on?'배너 멈춤':'배너 재생')
- if(on)bannerTimer=setInterval(()=>{if(!panel.open&&!document.hidden)slide(current+1)},6000)
+ clearInterval(bannerTimer)
+ cycling=on
+ const b=pager.querySelector('.pause')
+ b.textContent=on?'Ⅱ':'▶'
+ b.setAttribute('aria-label',on?'배너 멈춤':'배너 재생')
+ headline.setAttribute('aria-live',on?'off':'polite')
+ if(on)bannerTimer=setInterval(()=>{
+  if(panel.open||document.hidden||site.closest('.inside')||activeTrigger)return
+  if(actions[0].parentElement.matches(':hover,:focus-within'))return
+  slide(current+1)
+ },6000)
 }
 const controls=pager.querySelectorAll('button')
-controls[0].onclick=()=>{cycle(false);slide(current-1)}
-controls[1].onclick=()=>{cycle(false);slide(current+1)}
+controls[0].onclick=()=>{slide(current-1);cycle(cycling)}
+controls[1].onclick=()=>{slide(current+1);cycle(cycling)}
 controls[2].onclick=()=>cycle(!cycling)
-cycle(false);slide(0)
+slide(0)
+cycle(!reduce.matches)
+reduce.addEventListener('change',e=>{if(e.matches)cycle(false)})
 const btn=(label,to=label,kind='row')=>'<button type="button" class="'+kind+'" data-go="'+one(to)+'">'+label+'</button>'
 const primary=(t,k=t)=>btn(t,k,'primary')
 const list=items=>'<div class="list">'+items.map(x=>btn(x)).join('')+'</div>'
