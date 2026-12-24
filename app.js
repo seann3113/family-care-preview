@@ -15,14 +15,101 @@ const groups={
 }
 const quick=['간병인 요청','간편 전화등록','간병일지 작성','설계사 전용','보험금 청구하기']
 const notices=[
- ['간병일지 원격 지원 서비스 시행','2026.12.09',386,'간병일지 작성을 도와드립니다. 카카오톡 채널에서 원격일지작성을 선택해 지원을 요청하세요. 별도 프로그램 없이 휴대폰으로 진행할 수 있습니다.','카톡 상담'],
- ['복수간병인 추가 적용 업데이트 안내','2026.11.25',426,'한 환자에게 등록할 수 있는 간병인이 세 명에서 다섯 명으로 늘었습니다. 최초 신청 때 함께 등록하면 각 간병인이 일지 작성 링크를 받습니다.','가족 간병인 신청'],
- ['무료 보험금 청구 서류 전송 지원 서비스','2026.11.23',399,'보험사와 청구 항목을 선택한 뒤 필요한 서류를 첨부하고 서명하는 순서로 진행합니다. 여러 보험사의 서류를 한 번에 준비할 수 있습니다.','보험금 청구하기'],
- ['전보험사 보험청구 지원 서비스 안내','2026.11.10',501,'간병보험 이외의 담보도 청구에 포함할 수 있도록 지원 범위가 넓어졌습니다. 청구 내역에서 보험사별 전송 상태를 확인하세요.','보험금 청구하기'],
- ['고객센터 대표번호 변경 안내','2026.11.02',463,'12월 1일부터 케어헬퍼 고객센터 대표번호가 1866-1004로 변경되었습니다. 원본 안내를 옮긴 예시로, 이 목업에서는 전화를 걸지 않습니다.','상담 연결'],
- ['상담 불편·불친절 신고 안내','2026.12.23',12,'상담 중 불편했던 점은 고객센터의 신고 메뉴에서 남길 수 있습니다. 이 시안에서는 접수와 내역 확인만 체험할 수 있습니다.','상담 불편·불친절 신고']
+ {
+  title:'간병일지 원격 작성 지원 안내',date:'2026.12.09',hits:386,category:'간병일지',
+  intro:'간병일지를 처음 쓰시거나 휴대전화에서 작성 화면을 찾기 어려운 분을 위해 카톡 상담에 ‘원격일지작성’ 항목을 마련했습니다. 작성하다가 막힌 부분부터 안내를 받으실 수 있습니다.',
+  sections:[
+   ['상담을 시작하려면','카톡 상담을 열고 ‘원격일지작성’을 선택해 주세요. 일지를 아직 시작하지 못했다면 ‘간병일지 작성’으로 이동해 간병인 정보를 먼저 확인해 주세요.'],
+   ['이미 작성한 일지가 있다면','‘작성한 간병일지’에서 해당 날짜를 먼저 찾아보세요. 시작 시간이 잘못됐거나 돌봄 내용이 빠졌다면 기존 기록을 열어 고칠 수 있습니다. 같은 날짜의 일지를 다시 쓸 필요가 없습니다.'],
+   ['상담할 때 주의해 주세요','“밤 9시에 시작해 다음 날 아침에 끝났는데 종료 시간이 저장되지 않아요”처럼 화면에 보이는 항목과 상황을 알려 주세요. 인증번호나 환자의 신분증 사진은 보내지 마세요.']
+  ],action:['카톡 상담 열기','카톡 상담']
+ },
+ {
+  title:'가족 간병인 등록 인원 확대 안내',date:'2026.11.25',hits:426,category:'가족간병',
+  intro:'가족이 번갈아 환자를 돌보는 경우, 한 번의 신청으로 등록할 수 있는 간병인 수가 기존 3명에서 최대 5명으로 늘어났습니다. 대표 간병인을 포함해 실제로 돌봄에 참여하는 인원을 선택해 주세요.',
+  sections:[
+   ['교대로 간병할 때 인원 계산','평일에는 배우자가, 주말에는 자녀 두 분이 번갈아 간병한다면 총 3명입니다. 같은 사람이 월요일과 수요일에 두 번 간병하더라도 한 명으로 계산합니다.'],
+   ['신청서에서 확인할 항목','가족 간병인 신청에서 보험사를 고른 뒤 ‘등록할 간병인 수’를 선택해 주세요. 신청 내용 확인 화면에서 관계와 인원, 병원명, 간병 시작일을 함께 확인할 수 있습니다. 인원이 다르면 ‘내용 수정’을 눌러 바로잡아 주세요.']
+  ],action:['가족 간병인 신청으로 이동','가족 간병인 신청']
+ },
+ {
+  title:'보험금 청구 서류 전송 지원 안내',date:'2026.11.23',hits:399,category:'보험청구',
+  intro:'간병이 끝난 뒤 여러 보험사에 제출할 서류를 준비하는 분들을 위해 청구 화면에서 서류와 서명, 입력한 내용을 차례로 확인할 수 있도록 했습니다. 시안에서는 예시 서류로 전송 과정을 살펴볼 수 있습니다.',
+  sections:[
+   ['서류를 준비할 때','여러 차례 입원했다면 먼저 이번에 청구하려는 기간을 정리해 주세요. 예를 들어 퇴원 후 다른 병원에 다시 입원했다면 각 병원의 이용 기간과 영수증을 구분해 두면 날짜를 대조하기 쉽습니다.'],
+   ['마지막 확인 화면에서','피보험자 정보를 확인하고 보험사를 선택한 뒤 청구 항목과 발생 일자, 경위를 입력합니다. 수익자와 증빙서류, 서명까지 확인하면 마지막 단계에서 선택한 보험사와 입력한 내용을 한 번에 검토할 수 있습니다.'],
+   ['전송 후 내역 확인','완료 화면에서 ‘청구 내역 보기’를 선택해 보세요. 시안에 입력한 내용은 현재 탭에서만 확인할 수 있으며 보험사로 전송되지 않습니다.']
+  ],action:['보험금 청구 안내 보기','보험금 청구하기']
+ },
+ {
+  title:'여러 보험사의 청구 내역 확인 방법',date:'2026.11.10',hits:501,category:'보험청구',
+  intro:'여러 보험사를 함께 선택해 청구한 뒤 어느 보험사를 선택했는지 다시 확인하고 싶다는 문의가 많습니다. 청구 내역은 한 번에 작성한 신청서 단위로 표시됩니다.',
+  sections:[
+   ['보험사 두 곳을 함께 선택했다면','같은 신청서에서 두 곳을 선택하면 한 건의 내역에 두 보험사 이름이 나란히 표시됩니다. 목록에서 해당 줄을 누르면 청구 항목과 발생 일자, 경위서 등 작성한 내용을 펼쳐 볼 수 있습니다.'],
+   ['같은 날짜에 여러 번 작성했다면','목록에 표시되는 날짜는 작성한 날입니다. 입원한 날과 다를 수 있으므로 각 내역을 열어 발생 일자와 경위서를 함께 비교해 주세요. 이 화면의 체험 기록으로는 실제 보험사의 심사 결과를 확인할 수 없습니다.']
+  ],action:['청구 내역 조회하기','청구 내역 조회하기']
+ },
+ {
+  title:'고객센터 상담 시간 및 전화 예약 안내',date:'2026.11.02',hits:463,category:'고객지원',
+  intro:'병동에 계시거나 진료 일정 때문에 바로 통화하기 어려운 분은 간편 전화등록에서 상담받기 편한 시간을 미리 선택하실 수 있습니다.',
+  sections:[
+   ['운영 시간','평일은 오전 9시부터 오후 10시까지, 토요일과 일요일 및 공휴일은 오전 9시부터 오후 6시까지입니다. 전화 예약은 화면에서 선택할 수 있는 시간대를 기준으로 해 주세요.'],
+   ['예약 시간 변경과 취소','상담 주제와 날짜, 시간을 고른 뒤 예약 내용을 확인해 주세요. 병원 일정이 바뀌면 간편 전화등록을 다시 열어 기존 내역에서 ‘예약 변경’ 또는 ‘예약 취소’를 선택하실 수 있습니다. 이 시안은 실제 통화 없이 예약 절차만 체험할 수 있습니다.']
+  ],action:['전화 상담 예약 열기','간편 전화등록']
+ },
+ {
+  title:'상담 중 불편 사항을 접수하는 방법',date:'2026.12.23',hits:12,category:'고객지원',
+  intro:'상담 과정에서 안내가 충분하지 않았거나 같은 사안에 대해 서로 다른 설명을 들으셨다면 고객센터의 ‘상담 불편·불친절 신고’ 게시판에 남겨 주세요. 어느 단계에서 어떤 어려움이 있었는지 구체적으로 적어 주시면 상황을 파악하는 데 도움이 됩니다.',
+  sections:[
+   ['어떤 내용을 적으면 되나요?','상담을 받은 날짜와 대략적인 시간, 전화나 카톡 등 이용한 상담 방법을 적어 주세요. 이어서 처음 문의한 내용과 당시 안내받은 내용, 다시 확인하고 싶은 점을 순서대로 적으시면 됩니다. 상담 담당자의 이름을 모르셔도 괜찮습니다.'],
+   ['작성 예시','“12월 18일 오후 2시쯤 전화로 가족 간병 신청 방법을 문의했습니다. 형제 두 명이 교대로 돌본다고 말씀드렸는데, 한 명씩 따로 신청해야 하는지 한 번에 두 명을 등록할 수 있는지 설명을 듣지 못했습니다. 인원을 어디에서 선택하는지 다시 안내받고 싶습니다.”'],
+   ['등록한 글 확인','신고 게시판에서 ‘내 접수’를 선택하면 직접 작성한 글을 볼 수 있습니다. 이 시안에서는 작성한 글이 현재 탭에만 남습니다. 환자 이름이나 연락처 등 실제 개인정보는 적지 마세요.']
+  ],action:['신고 게시판으로 이동','상담 불편·불친절 신고']
+ }
 ]
-const noticeOrder=notices.map((_,i)=>i).sort((a,b)=>notices[b][1].localeCompare(notices[a][1]))
+const resources=[
+ {
+  title:'간병일지 작성 방법과 야간 간병 기록 예시',date:'2026.12.10',hits:315,category:'간병일지',
+  intro:'간병일지는 실제로 돌봄을 시작한 날짜와 시간, 그날 도운 일을 기록하는 문서입니다. 다음 날 아침에 간병을 마쳤을 때는 종료 날짜를 구분해 주세요.',
+  sections:[
+   ['날짜와 시간 입력','간병인 확인을 마치고 ‘간병 날짜’에 돌봄을 시작한 날을 넣습니다. 12월 8일 밤 9시부터 9일 아침 7시까지 간병했다면 날짜는 12월 8일, 시작은 21시, 종료는 07시로 입력하고 ‘다음 날 종료’를 선택합니다.'],
+   ['돌봄 내용 작성','“저녁 식사 후 세면을 도왔습니다. 밤 11시와 새벽 4시에 화장실에 동행했고 아침에는 식사를 준비했습니다.”처럼 직접 한 일을 시간 순으로 적어 주세요.'],
+   ['저장한 뒤 확인','‘일지 저장’을 누른 뒤 ‘작성한 일지 보기’에서 날짜와 시간이 맞는지 확인해 주세요. 밤을 넘긴 기록은 종료 시간 앞에 ‘다음 날’이 표시됩니다.']
+  ],action:['간병일지 작성으로 이동','간병일지 작성']
+ },
+ {
+  title:'저장한 간병일지의 시간과 내용 수정 방법',date:'2026.11.28',hits:248,category:'간병일지',
+  intro:'간병을 마친 시간을 잘못 입력했거나 돌봄 내용을 나중에 보충해야 할 때는 저장한 일지를 열어 수정할 수 있습니다. 이미 작성한 기록을 먼저 찾아 주세요.',
+  sections:[
+   ['수정할 일지 찾기','‘작성한 간병일지’에서 간병을 시작한 날짜와 시간대를 확인합니다. 같은 날 오전과 오후에 따로 기록했다면 돌봄 내용까지 비교해 수정할 항목을 선택해 주세요.'],
+   ['시간을 바꾸는 경우','오후 6시로 기록한 종료 시간을 오후 7시로 고치려면 종료 시간만 19시로 바꾸면 됩니다. 간병을 시작한 날에 종료했다면 ‘다음 날 종료’가 해제되어 있는지도 확인해 주세요.'],
+   ['수정 내용 저장','‘일지 저장’을 누르고 수정 완료 화면이 뜨면 목록으로 돌아가 바뀐 내용을 확인하세요. 이 시안에서 작성한 일지는 같은 브라우저 탭에서만 조회할 수 있습니다.']
+  ],action:['작성한 간병일지 보기','일지 목록']
+ },
+ {
+  title:'손해사정 문의 전에 정리할 질문과 작성 예시',date:'2026.11.14',hits:175,category:'문의안내',
+  intro:'입원 기간과 간병 기간이 다르거나 병원을 옮긴 경우에는 날짜별로 상황을 먼저 정리해 보세요. 확인하고 싶은 사항을 마지막에 질문으로 남기면 문의의 요점이 분명해집니다.',
+  sections:[
+   ['날짜별로 적어 둘 내용','처음 입원한 날, 간병을 시작한 날, 병원을 옮긴 날, 퇴원한 날을 순서대로 적습니다. 이미 받은 서류가 있다면 문서 이름과 그 서류에 적힌 기간도 함께 정리합니다.'],
+   ['문의 예시','“11월 2일부터 9일까지 입원했고 가족이 간병한 기간은 3일부터 8일까지입니다. 입퇴원 확인서에는 입원 기간만 적혀 있습니다. 두 기간이 다른 경우 어떤 자료를 더 준비해야 하는지 궁금합니다.”'],
+   ['개인정보는 빼 주세요','문서의 종류와 궁금한 점만 적어도 충분합니다. 질문 예시를 따라 작성할 때 증권번호나 주민등록번호, 실제 진료 기록은 입력하지 마세요.']
+  ],action:['손해사정 문의로 이동','손해사정 문의']
+ },
+ {
+  title:'보험사별 가입 한도를 확인할 때 살펴볼 항목',date:'2026.11.03',hits:151,category:'보험청구',
+  intro:'여러 계약을 한꺼번에 살펴볼 때는 보험사 이름만 적어 두면 어떤 계약에 관한 안내였는지 헷갈리기 쉽습니다. 계약별로 확인할 내용을 구분해 두는 방법을 소개합니다.',
+  sections:[
+   ['계약별로 나누어 기록하기','보험사, 상품명, 가입 시기, 확인하려는 특약명을 한 줄에 적어 두세요. 같은 회사의 상품이 두 개라면 별도의 줄에 적고 어떤 자료에서 확인했는지 함께 기록해 두면 다시 찾기 편합니다.'],
+   ['상담 전에 질문 정리하기','“안내받은 금액은 하루 기준인가요?”, “기간을 계산하는 기준일은 언제인가요?”처럼 금액과 기간을 나누어 질문해 보세요. 안내를 받은 날짜와 답변을 같은 줄에 적어 두면 이후에 비교하기 쉽습니다.'],
+   ['계약 내용 확인','이 글은 질문을 정리하기 위한 예시입니다. 개별 계약에 적용되는 금액과 조건은 해당 계약의 약관과 가입한 보험사의 안내를 확인해 주세요.']
+  ]
+ }
+]
+
+function orderedPosts(posts,prefix){
+ return posts.map((post,i)=>({...post,key:prefix+i})).sort((a,b)=>b.date.localeCompare(a.date))
+}
+const publication={'공지사항':orderedPosts(notices,'공지'),'자료실':orderedPosts(resources,'자료')}
 const pageState={logged:false,requests:[],notes:[],claims:[],questions:[],workers:[],branches:[],signatures:[]}
 const uid='care-demo-v1'
 try{Object.assign(pageState,JSON.parse(sessionStorage.getItem(uid)||'{}'))}catch{}
@@ -224,9 +311,13 @@ all('.resources>div').forEach((e,i)=>bind(e,['이용 리뷰','상담 연결','�
 bind($('.quick h2'),'빠른 이용')
 bind($('.stats'),'방문자 현황')
 all('.entry').forEach((e,i)=>{
- const [title,date,count]=notices[noticeOrder[i]];e.childNodes.forEach(node=>{if(node.nodeType===3&&node.textContent.trim())node.nodeValue=title})
- const hits=e.querySelector('span');if(hits.lastChild?.nodeType===3)hits.lastChild.nodeValue=' '+count
- e.querySelector('time').textContent=date;bind(e,'공지'+noticeOrder[i])
+ const {title,date,hits,category,key}=publication['공지사항'][i]
+ e.querySelector('em').textContent=category
+ e.childNodes.forEach(node=>{if(node.nodeType===3&&node.textContent.trim())node.nodeValue=title})
+ const views=e.querySelector('span')
+ if(views.lastChild?.nodeType===3)views.lastChild.nodeValue=' '+hits
+ e.querySelector('time').textContent=date
+ bind(e,key)
 })
 const noticeHeading=$('.news h2,.notice h2')
 bind(noticeHeading.querySelector('span,small'),'공지사항')
@@ -543,26 +634,134 @@ function historyView(type){
   switchList('전체','내 '+action,rows,own.length,'아직 직접 '+action+'한 내역이 없습니다.')+
   '<p class="fine">예시 내역과 이 탭에서 체험한 '+action+'만 표시됩니다.</p>',scopeList)
 }
+const boardIcon=path=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'
+const searchIcon=boardIcon('<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>')
+const forwardIcon=boardIcon('<path d="M4 12h16m-6-6 6 6-6 6"/>')
+const listIcon=boardIcon('<path d="M4 6h.1M4 12h.1M4 18h.1M9 6h11M9 12h11M9 18h11"/>')
+const postTime=date=>'<time datetime="'+one(date.replaceAll('.','-'))+'">'+one(date.replaceAll('-','.'))+'</time>'
+function postList(k){
+ const posts=publication[k]
+ const rows=posts.map(({title,key,date,hits,category},i)=>`
+  <tr>
+   <td class="post-no">${posts.length-i}</td>
+   <td class="post-type">${category}</td>
+   <td class="post-title">${routeLink(title,key)}</td>
+   <td>${postTime(date)}</td>
+   <td><span class="hit-label">조회 </span>${hits}</td>
+  </tr>`).join('')
+ pageContent(k,`
+  <div class="post-tools">
+   <span role="status"></span>
+   <label class="post-search">${searchIcon}<input type="search" aria-label="${k} 검색" placeholder="제목 또는 내용 검색"></label>
+  </div>
+  <table class="post-index" aria-label="${k} 목록">
+   <thead><tr>${['번호','구분','제목','등록일','조회'].map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead>
+   <tbody>${rows}</tbody>
+  </table>
+  <p class="empty" hidden>검색 결과가 없습니다. 다른 단어로 검색해 주세요.</p>`,sheet=>{
+   const input=sheet.querySelector('input')
+   const normalize=text=>text.toLowerCase().replace(/\s/g,'')
+   input.value=postSearch
+   input.oninput=()=>{
+    postSearch=input.value
+    const query=normalize(postSearch)
+    let count=0
+    sheet.querySelectorAll('tbody tr').forEach((row,i)=>{
+     const {category,title,intro,sections}=posts[i]
+     row.hidden=!normalize([category,title,intro,...sections.flat()].join(' ')).includes(query)
+     if(!row.hidden)count++
+    })
+    sheet.querySelector('[role=status]').innerHTML=(query?'검색 결과':'전체')+' <b>'+count+'</b>건'
+    sheet.querySelector('.empty').hidden=count>0
+   }
+   input.oninput()
+  })
+}
+function readPost(key){
+ const {item}=routes.get(key),posts=publication[item]
+ const i=posts.findIndex(p=>p.key===key)
+ const {category,title,date,hits,intro,sections,action}=posts[i]
+ const adjacent=(label,post)=>post?`<a href="${routeHash(post.key)}"><span>${label}</span>${one(post.title)}</a>`:''
+ const shortcut=action?`<div class="post-action">${routeLink(...action)}${forwardIcon}</div>`:''
+ pageContent(title,`
+  <article class="post-article">
+   <div class="post-top"><a href="${routeHash(item)}">${listIcon}${item} 목록</a><span>예시 게시글</span></div>
+   <h1 id="page-title" tabindex="-1">${one(title)}</h1>
+   <div class="post-meta"><b>${category}</b><span>가족간병지원센터</span>${postTime(date)}<span>조회 ${hits}</span></div>
+   <div class="post-copy">
+    <p>${one(intro)}</p>
+    ${sections.map(([head,text])=>`<h2>${one(head)}</h2><p>${one(text)}</p>`).join('')}
+    ${shortcut}
+   </div>
+   <nav aria-label="인접 게시글">${adjacent('이전 글',posts[i+1])}${adjacent('다음 글',posts[i-1])}</nav>
+  </article>`)
+}
 const boards={
  '회원 문의':{noun:'문의',samples:[
-  ['간병 신청 내역을 확인하고 싶어요','서비스 현황에서 신청한 간병 유형을 선택하고 내 신청을 눌러 보세요.'],
-  ['작성한 일지는 어디서 수정하나요?','간병일지 작성에서 작성한 간병일지를 열고 수정할 날짜를 선택하세요.']]},
+  {date:'2026.12.19',title:'가족 간병 신청을 마쳤는데 신청 내역은 어디에서 보나요?',
+   text:'어제 어머니가 입원하신 병원과 간병 시작일을 입력하고 신청을 마쳤습니다. 날짜를 제대로 넣었는지 다시 확인하고 싶은데 신청 메뉴를 누르니 보험사 선택부터 나옵니다. 처음부터 다시 작성해야 하나요?',
+   answer:'다시 신청하실 필요가 없습니다. 상단 ‘서비스 현황’에서 ‘가족 간병인 신청 현황’을 열고 ‘내 신청’을 선택해 주세요. 해당 내역을 펼치면 간병 시작일과 병원, 등록한 인원을 함께 확인하실 수 있습니다.',action:['가족 간병인 신청 현황 보기','가족 간병인 신청 현황']},
+  {date:'2026.12.16',title:'밤에 시작한 간병일지의 종료 시간을 고치고 싶어요',
+   text:'저녁 8시부터 다음 날 아침 6시까지 돌봤는데 일지를 저장하고 보니 저녁 6시로 적었습니다. 기존에 적은 내용은 그대로 두고 시간만 바꿀 수 있을까요?',
+   answer:'‘작성한 간병일지’에서 간병을 시작한 날짜의 기록을 열어 주세요. 시작 시간은 20시로 두고 종료 시간을 06시로 바꾼 뒤 ‘다음 날 종료’를 선택해 저장하면 됩니다. 목록에서 종료 시간 앞에 ‘다음 날’이 표시되는지도 확인해 주세요.',action:['작성한 간병일지 보기','일지 목록']},
+  {date:'2026.12.11',title:'진료 일정이 바뀌어서 전화 상담 시간을 옮기고 싶습니다',
+   text:'상담 예약을 해 두었는데 같은 시간에 병원 검사가 잡혔습니다. 취소하고 다시 신청해야 하는지, 시간을 바꾸는 메뉴가 있는지 궁금합니다.',
+   answer:'‘간편 전화등록’을 다시 열면 예약 내역이 먼저 표시됩니다. ‘예약 변경’에서 통화가 가능한 날짜와 시간을 고른 뒤 마지막 확인 화면에서 변경 내용을 확정해 주세요. 같은 메뉴를 다시 열어 새 예약 시간을 확인할 수 있습니다.',action:['전화 상담 예약 열기','간편 전화등록']}
+ ]},
  '손해사정 문의':{noun:'문의',samples:[
-  ['문의할 때 어떤 내용을 적어야 하나요?','발생일과 상황, 궁금한 점을 정리해 주세요. 이 시안에서는 예시로만 작성해 주세요.']]},
+  {date:'2026.12.17',title:'입원 기간 중 병원을 옮겼을 때 문의 내용을 어떻게 정리하나요?',
+   text:'처음 입원한 병원에서 일주일 정도 지낸 뒤 재활병원으로 옮겼습니다. 가족이 돌본 기간은 그중 나흘인데, 두 병원의 일정을 한꺼번에 설명하려니 복잡합니다. 어떤 내용을 먼저 적으면 좋을까요?',
+   answer:'병원별로 입원일과 퇴원일을 한 줄씩 나눠 적고 각 줄에 실제로 간병한 기간을 덧붙여 주세요. 옮긴 날은 돌봄을 시작하고 마친 시간을 함께 적으면 구분하기 쉽습니다. 마지막에 확인하고 싶은 서류나 날짜를 질문으로 남겨 주세요.',action:['질문 작성 예시 보기','자료2']},
+  {date:'2026.12.08',title:'가족 두 사람이 교대로 돌본 기간을 어떻게 구분하면 될까요?',
+   text:'평일과 주말에 서로 다른 가족이 간병했습니다. 토요일 오전에 교대한 날도 있는데 날짜만 구분해서 적으면 될지 궁금합니다.',
+   answer:'교대한 날을 중심으로 각자 돌본 시간을 나누어 보세요. 예를 들어 “토요일 오전 9시까지 배우자, 오전 9시 이후 자녀”처럼 적으면 상황을 설명하기 쉽습니다. 제출할 서류에 정해진 양식이 있는지는 해당 보험사에 확인해 주세요.'}
+ ]},
  '상담 불편·불친절 신고':{noun:'신고',samples:[]},
  '이용 리뷰':{noun:'후기',samples:[
-  ['가족 간병을 처음 신청했어요','보험사 선택부터 신청 내역 확인까지 순서대로 따라갈 수 있었어요.'],
-  ['동행 시간을 미리 확인했어요','동행 시간을 바꾸면 예상 요금도 함께 바뀌어서 비교하기 편했어요.']]}
+  {date:'2026.12.18',title:'형제끼리 나눠서 간병할 때 한 번에 신청했어요',
+   text:'아버지가 입원하시고 평일에는 제가, 주말에는 동생이 병실을 지켰습니다. 처음에는 둘이 각자 신청하는 줄 알았는데 등록할 간병인 수를 두 명으로 선택하면 되더라고요.\n\n신청을 마치고 나서 동생이 시작일을 물어봤을 때 내 신청에서 병원 이름과 날짜를 바로 찾아볼 수 있었어요. 처음 쓰는 분들은 신청 전에 가족끼리 교대할 날짜를 먼저 정해 두시면 편할 것 같아요.'},
+  {date:'2026.12.12',title:'진료가 늦어질 때를 생각해서 동행 시간을 정했어요',
+   text:'검사와 진료가 같은 날이어서 동행을 몇 시간으로 잡아야 할지 고민이었습니다. 처음에는 진료 시간만 계산했다가 병원까지 이동하는 시간과 약국에 들를 시간도 넣었습니다.\n\n동행 시간을 바꿀 때마다 예상 요금이 바로 달라져서 가족과 상의하기 수월했어요. 전달할 사항에는 병원 입구가 두 곳이라 어느 쪽에서 만나면 좋을지 적어 두었습니다.'}
+ ]}
 }
 function board(k){
  const {noun,samples}=boards[k],review=noun==='후기',report=noun==='신고'
  const mine=pageState.questions.filter(q=>q.category===k)
- const rows=mine.map(q=>record(q.title||q.text.slice(0,40),k,q.date||'',review?'작성 완료':'접수 완료',info(one(q.text))))
- samples.forEach(([title,body])=>rows.push(record(title,k,'',review?'이용 후기':'답변 완료',info(one(body)),true)))
+ const posts=[...mine,...samples]
+ const rows=posts.map(({title,text,date,answer,action},i)=>{
+  const own=i<mine.length
+  const status=review?(own?'내 후기':'후기 예시'):(own?'접수 완료':'답변 완료')
+  return `<details class="${own?'own':'example'}">
+   <summary><span class="post-no">${posts.length-i}</span>
+    <strong>${one(title||text.slice(0,40))}</strong>${postTime(date||'')}<span class="reply-state">${status}</span>
+   </summary>
+   <div class="message-body">
+    ${review?'':'<b>'+(own?'내 '+noun:'문의 예시')+'</b>'}
+    <p>${one(text)}</p>
+    ${answer?'<b>가족간병지원센터 답변</b><p>'+one(answer)+'</p>':''}
+    ${action?'<div class="reply-link">'+routeLink(...action)+forwardIcon+'</div>':''}
+   </div>
+  </details>`
+ })
  const write=review?'후기 작성':noun+'하기'
- pageContent(k,'<div class="board-head"><p>'+(report?'신고 내용은 이 탭에서만 확인할 수 있습니다.':'글을 선택하면 내용을 확인할 수 있습니다.')+'</p>'+
-  '<button class="primary" id="write">'+write+'</button></div>'+
-  switchList('전체',review?'내 후기':'내 접수',rows,mine.length,'등록한 '+(review?'후기가':noun==='문의'?'문의가':'신고가')+' 없습니다.'),sheet=>{
+ const label=review?'내 후기':'내 접수'
+ const note=report?'신고 내용은 현재 탭에만 저장되며 외부에 전송되지 않습니다.':'예시 글과 현재 탭에서 직접 작성한 글만 표시됩니다.'
+ pageContent(k,`
+  <div class="community">
+   <div class="post-tools">
+    <div class="scope" role="group" aria-label="조회 범위">
+     <button aria-pressed="true">전체 <b>${rows.length}</b></button>
+     <button aria-pressed="false">${label} <b>${mine.length}</b></button>
+    </div>
+    <button class="primary" id="write">${write}</button>
+   </div>
+   <div class="records">
+    <div class="message-cols" aria-hidden="true"><span>번호</span><span>제목</span><span>작성일</span><span>${review?'구분':'처리 상태'}</span></div>
+    ${rows.join('')}
+   </div>
+   <p class="empty" ${rows.length?'hidden':''}>등록한 ${review?'후기가':report?'신고가':'문의가'} 없습니다.</p>
+   <p class="fine">${note}</p>
+  </div>`,sheet=>{
    scopeList(sheet)
    sheet.querySelector('#write').onclick=()=>form(write,hint(),'<label>제목<input name="title" required maxlength="70" pattern=".*\\S.*" placeholder="제목을 입력하세요"></label>'+area(noun+' 내용'),noun+' 등록',v=>{
     pageState.questions.unshift({category:k,title:v.title.trim(),text:v.text.trim(),date:today()})
@@ -614,11 +813,6 @@ function claim(step=0,v={}){
   complete('청구 체험 완료','청구 내역에서 입력한 내용을 확인할 수 있습니다.','청구 내역 조회하기','청구 내역 보기')
  },pageContent,v)
 }
-const resources=[
- ['간병일지 작성 방법','간병인 확인을 마친 뒤 해당 날짜를 선택합니다. 간병 시간과 돌봄 내용을 작성하고 저장하세요.','간병일지 작성'],
- ['간병일지 수정 방법','작성한 간병일지 목록에서 날짜를 선택한 뒤 기존 내용을 수정하고 저장하세요.','일지 목록'],
- ['손해사정사 질문지 예시','사고 일자와 경위, 입원 기간과 현재 문의 내용을 정리해 주세요.','손해사정 문의'],
- ['보험사별 가입한도 안내','가입 시기와 상품에 따라 조건이 달라집니다. 해당 보험사의 계약 내용을 확인해 주세요.','보험금 청구하기']]
 const page=document.createElement('div')
 page.id='care-page'
 page.hidden=true
@@ -638,14 +832,13 @@ for(const [section,items] of Object.entries(sections)){
 function detail(key,parent){
  routes.set(key,routes.get(parent))
 }
-notices.forEach((_,i)=>detail('공지'+i,'공지사항'))
-resources.forEach((_,i)=>detail('자료'+i,'자료실'))
+for(const [name,posts] of Object.entries(publication))posts.forEach(post=>detail(post.key,name))
 detail('전원 또는 재입원','가족 간병인 신청')
 detail('청구 시작하기','보험금 청구하기')
 detail('일지 쓰기','간병일지 작성')
 detail('서명 요청 내역','설계사 전용')
 detail('지점 신청 내역','지점 신청')
-let route='',steps=[],noticeSearch=''
+let route='',steps=[],postSearch=''
 const routeHash=k=>k?'#/'+encodeURIComponent(k):''
 function routeLink(label,k=label){
  if(routes.has(k))return '<a href="'+routeHash(k)+'">'+one(label)+'</a>'
@@ -657,10 +850,10 @@ function renderRoute(keepDialog=false){
  if(location.hash.startsWith('#/')){
   try{k=decodeURIComponent(location.hash.slice(2))}catch{}
  }
+ if(routes.get(k)?.item!==routes.get(route)?.item)postSearch=''
  route=routes.has(k)?k:''
  closeMenu()
  if(panel.open&&!keepDialog)panel.close()
- if(routes.get(route)?.item!=='공지사항')noticeSearch=''
  steps=[]
  page.hidden=!route
  if(headerMain){
@@ -686,6 +879,7 @@ function pageContent(title,content,init){
  const {section,item}=routes.get(route)
  const menu=sections[section].map(name=>'<li'+(name===item?' aria-current="page"':'')+'>'+routeLink(name)+'</li>').join('')
  const heading=title==='보험사 선택'?(route==='청구 시작하기'?'보험 청구 신청':route):title
+ const reading=Object.hasOwn(publication,item)&&route!==item
  const sub=heading===title||route==='청구 시작하기'?'':'<h3>'+title+'</h3>'
  document.title=heading+' · '+homeTitle
  page.dataset.section=section
@@ -698,9 +892,9 @@ function pageContent(title,content,init){
     <strong>${section}</strong><ul id="related-menu">${menu}</ul>
    </div>
    <div class="page-main" role="main" aria-labelledby="page-title">
-    <div class="page-heading"><h1 id="page-title" tabindex="-1">${heading}</h1>
+    ${reading?'':`<div class="page-heading"><h1 id="page-title" tabindex="-1">${heading}</h1>
      ${steps.length?'<button data-step>이전 단계</button>':''}
-    </div>
+    </div>`}
     <div class="sheet">${sub+content}</div>
    </div>
   </div>`
@@ -862,12 +1056,8 @@ function signature(draft={}){
   },display,draft)
 }
 function showScreen(k){
- if(/^공지\d+$/.test(k)){
-  const [title,date,hits,body,to]=notices[Number(k.slice(2))]
-  return pageContent(title,'<p class="fine">관리자 · '+date+' · 조회 '+hits+'</p><p>'+body+'</p>'+primary(to)+btn('공지사항 목록','공지사항','light'))
- }
+ if(/^(공지|자료)\d+$/.test(k))return readPost(k)
  if(/^수정\d+$/.test(k)){steps.push(()=>showScreen('일지 목록'));return logForm(+k.slice(2))}
- if(/^자료\d+$/.test(k)){const [title,text,to]=resources[+k.slice(2)];return pageContent(title,info(text)+primary(to))}
  const history=k.match(/^(.+) (신청|요청) 현황$/)
  if(history)return historyView(history[1])
  if(Object.hasOwn(boards,k))return board(k)
@@ -955,23 +1145,8 @@ function showScreen(k){
   const posts=pageState.questions.filter(q=>q.category!=='이용 리뷰')
   return display(k,posts.map(q=>'<h3>'+one(q.category)+'</h3>'+info(one([q.title,q.text].filter(Boolean).join('\n')))).join('')||info('아직 등록한 문의가 없습니다.'))
  }
- case '공지사항':{
-  const rows=noticeOrder.map(i=>{
-   const [t,d,h]=notices[i]
-   return btn('<div>'+t+'<small>'+d+' · 조회 '+h+'</small></div>','공지'+i)
-  })
-  return pageContent(k,'<label>공지 검색<input type="search" placeholder="제목을 입력하세요"></label><div class="list">'+rows.join('')+'</div><p hidden>일치하는 공지가 없습니다.</p>',s=>{
-   const search=s.querySelector('input')
-   search.value=noticeSearch
-   search.oninput=()=>{
-    noticeSearch=search.value
-    s.querySelectorAll('.row').forEach((b,i)=>b.hidden=!notices[noticeOrder[i]][0].includes(noticeSearch.trim()))
-    s.querySelector('p').hidden=!!s.querySelector('.row:not([hidden])')
-   }
-   search.oninput()
-  })
- }
- case '자료실':return pageContent(k,resources.map(([t],i)=>btn(t,'자료'+i)).join(''))
+ case '공지사항':
+ case '자료실':return postList(k)
  case '상담 연결':return display(k,hint(phoneHint)+phoneHours()+primary(pageState.callback?'예약 내역 확인':'전화 상담 예약하기','간편 전화등록')+list(['회원 문의','카톡 상담']))
  case '카톡 상담':return chat()
  case '지점 신청':return form('지점 신청서',hint()+btn('지점 신청 내역'),[1,2,3].map((x,i)=>field('region'+x,x+'지망 지역',['서울','경기','인천'][i])).join('')+info('예시 회원 · 김가온 · 1990.01.01\n010-0000-0000 · care@example.com')+field('address','거주지','서울')+field('job','현재 직업','간병인')+area('자기소개 및 신청 동기','지역에서 돌봄을 지원하고 싶습니다.'),'신청서 제출 체험',(v,invalid)=>{
