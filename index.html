@@ -24,11 +24,6 @@ header span{margin-left:auto;color:var(--sub);font-size:.9375rem;font-weight:530
 main{padding:clamp(40px,7vh,96px) 0}
 h1{min-width:0;margin:0;font-size:clamp(2rem,3.3vw,3.25rem);font-weight:700;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
 p{margin:12px 0 0;color:var(--sub);font-size:clamp(1rem,1.3vw,1.125rem)}
-.intro{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:10px}
-.intro p{margin:0}
-.intro a{display:inline-flex;gap:6px;min-height:44px;padding:0;font-size:16px;color:var(--a);letter-spacing:0}
-.intro a:hover{text-decoration:underline;text-underline-offset:4px}
-.intro a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,28px);margin:36px 0 28px}
 article{--tint:var(--birch);--accent:var(--a);position:relative;border-radius:20px;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:box-shadow .18s ease-out,border-color .18s ease-out}
 article:nth-child(2){--tint:var(--sky);--accent:var(--blue)}
@@ -78,16 +73,12 @@ footer svg{flex:none}
 }
 @media(prefers-reduced-motion:reduce){article,a svg{transition:none}article:hover a svg{transform:none}}
 </style>
-<link rel="stylesheet" href="requirements.css?v=2">
 </head>
 <body>
 <header><svg aria-hidden="true" viewBox="0 0 48 44" width="43" height="40" fill="none"><path d="M23.8 40C19.5 36 2 25.2 2 15.2C2 3 16 1 21 10C26 20 14 25 23.8 40Z" fill="var(--a)"/><path d="M24 40C20 34 20 29 25 19C29 9 33 3 40 6C53 12 43 28 24 40Z" fill="var(--b)"/><circle cx="24.5" cy="5" r="4.4" fill="var(--b)"/></svg>가족간병지원센터<span>디자인 프리뷰</span></header>
 <main>
 <h1>홈페이지 시안 선택</h1>
-<div class="intro">
- <p>시안을 열어 직접 사용해 보세요. 화면 아래에서 다른 시안으로 전환할 수 있습니다.</p>
- <a href="#requirements">요구사항 보기<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
-</div>
+<p>시안을 열어 직접 사용해 보세요. 화면 아래에서 다른 시안으로 전환할 수 있습니다.</p>
 <section aria-label="시안 목록">
 
 <article>
@@ -127,29 +118,6 @@ footer svg{flex:none}
 </article>
 </section>
 <footer><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v2"/></svg>체험용 화면입니다. 실제 개인정보는 입력하지 마세요.</footer>
-<div id="requirements" class="requirements" role="region" aria-labelledby="requirements-title">
-  <div class="requirements-top">
-    <div><h2 id="requirements-title">기능별 요구사항</h2>
-      <p>네 시안에 공통으로 적용한 기능입니다. 체험용 항목은 실제로 접수되거나 전송되지 않습니다.</p></div>
-    <fieldset aria-label="구현 상태로 필터링"><label><input type="radio" name="requirement-state" value="all" checked><span>전체 <b>13</b></span></label><label><input type="radio" name="requirement-state" value="screen"><span>화면 구현 <b>3</b></span></label><label><input type="radio" name="requirement-state" value="demo"><span>체험용 <b>9</b></span></label><label><input type="radio" name="requirement-state" value="pending"><span>연결 대기 <b>1</b></span></label></fieldset>
-  </div>
-  <table aria-labelledby="requirements-title">
-    <thead><tr><th scope="col">기능</th><th scope="col">요구사항</th><th scope="col">확인 위치</th><th scope="col">구현 상태</th></tr></thead>
-    <tbody><tr data-state="screen"><th scope="row">상단 메뉴</th><td>메뉴에 마우스를 올리면 다섯 항목의 하위 메뉴가 함께 열리고, 벗어나면 닫힙니다.</td><td class="where">상단 메뉴 또는 전체 메뉴</td><td class="state"><span>화면 구현</span></td></tr>
-<tr data-state="screen"><th scope="row">빠른 이용</th><td>간병인 요청, 전화등록, 일지 작성, 설계사 메뉴, 보험금 청구를 바로 엽니다.</td><td class="where">메인 화면 › 빠른 이용</td><td class="state"><span>화면 구현</span></td></tr>
-<tr data-state="demo"><th scope="row">회원 계정</th><td>로그인 창에서 예시 계정으로 로그인하고 마이페이지에서 간병·지점 신청과 서명 요청 등 내역을 확인합니다.</td><td class="where">로그인 › 마이페이지</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="demo"><th scope="row">가족 간병 신청</th><td>보험사와 간병 정보를 입력하고 신청 현황에서 접수 내역을 확인합니다.</td><td class="where">메인 배너 › 가족 간병인 신청</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="demo"><th scope="row">전문 간병·병원 동행</th><td>전문 간병인과 동행 매니저를 요청하고 내역을 조회하거나 활동 프로필을 등록합니다.</td><td class="where">서비스 현황 › 전문 간병인 요청 또는 동행 매니저 요청</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="demo"><th scope="row">간병일지</th><td>예시 인증 후 야간 간병을 포함한 돌봄 시간을 기록하고 저장한 일지를 수정합니다.</td><td class="where">빠른 이용 › 간병일지 작성</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="demo"><th scope="row">보험금 청구</th><td>보험사 선택부터 서류 준비와 서명까지 진행하고 청구 내역을 조회합니다.</td><td class="where">빠른 이용 › 보험금 청구하기</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="demo"><th scope="row">설계사 지원</th><td>청구 서류를 준비하고 서명 요청서를 미리 본 뒤 요청 내역을 확인합니다.</td><td class="where">빠른 이용 › 설계사 전용</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="screen"><th scope="row">공지사항·자료실</th><td>제목과 본문을 검색하고 글에서 관련 서비스로 이동합니다.</td><td class="where">고객센터 › 공지사항·자료실</td><td class="state"><span>화면 구현</span></td></tr>
-<tr data-state="demo"><th scope="row">이용 리뷰·문의</th><td>후기, 회원·손해사정 문의, 상담 불편 신고를 작성하고 내역을 확인합니다.</td><td class="where">고객센터 › 이용 리뷰·문의</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="demo"><th scope="row">방문자 현황</th><td>오늘, 어제, 누적 방문자 수를 예시 데이터로 구분해 표시합니다.</td><td class="where">메인 화면 › 방문자 현황</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="demo"><th scope="row">전화·카카오톡 상담</th><td>전화 상담 예약·변경·취소와 채팅 자동 답변을 체험합니다. 실제 발신이나 전송은 없습니다.</td><td class="where">고객센터 › 상담 연결·카톡 상담</td><td class="state"><span>체험용</span></td></tr>
-<tr data-state="pending"><th scope="row">유튜브 이용 가이드</th><td>제목과 두 카드를 누르면 새 탭에 유튜브 홈이 열립니다. 개별 영상 주소는 연결 전입니다.</td><td class="where">메인 화면 › 유튜브 이용 가이드</td><td class="state"><span>연결 대기</span></td></tr></tbody>
-  </table>
-</div>
 </main>
 <script>
 const resize=new ResizeObserver(entries=>{
