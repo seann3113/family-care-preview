@@ -103,13 +103,43 @@ const resources=[
    ['상담 전에 질문 정리하기','“안내받은 금액은 하루 기준인가요?”, “기간을 계산하는 기준일은 언제인가요?”처럼 금액과 기간을 나누어 질문해 보세요. 안내를 받은 날짜와 답변을 같은 줄에 적어 두면 이후에 비교하기 쉽습니다.'],
    ['계약 내용 확인','이 글은 질문을 정리하기 위한 예시입니다. 개별 계약에 적용되는 금액과 조건은 해당 계약의 약관과 가입한 보험사의 안내를 확인해 주세요.']
   ]
+ },
+ {
+  title:'간병일지 인쇄용 양식과 야간 작성 예시',date:'2026.12.23',hits:86,category:'간병일지',
+  files:[
+   {path:'diary.pdf',name:'간병일지_빈양식.pdf',bytes:33174},
+   {path:'diary-example.pdf',name:'간병일지_야간작성예시.pdf',bytes:39656}
+  ],
+  intro:'병실에서 휴대전화로 바로 기록하기 어려울 때 쓸 수 있는 간병일지입니다. 빈 양식과 작성한 예시를 함께 올렸습니다. 두 파일 모두 A4 용지 한 장에 맞춰 인쇄할 수 있습니다.',
+  sections:[
+   ['날짜가 바뀌는 야간 간병','작성 예시에는 12월 8일 밤 9시부터 다음 날 아침 7시까지의 기록이 담겨 있습니다. 첫 칸에서 시작 날짜와 종료 날짜가 어떻게 다른지 확인한 뒤 시간 순서대로 돌봄 내용을 적어 보세요.'],
+   ['교대할 때 남길 메모','마지막 칸에는 다음 가족이 알아야 할 일정을 짧게 적습니다. 예를 들어 “오전 10시에 보호자 상담이 있습니다. 안내지는 침대 옆 서랍에 두었습니다.”처럼 시간과 장소를 함께 쓰면 찾기 쉽습니다.']
+  ],action:['간병일지 작성 방법 보기','자료0']
+ },
+ {
+  title:'가족 간병 주간 교대표 양식',date:'2026.12.20',hits:127,category:'가족간병',
+  files:[{path:'handover.pdf',name:'가족간병_주간교대표.pdf',bytes:34263}],
+  intro:'여러 가족이 교대로 간병할 때 일주일 일정을 한눈에 살펴볼 수 있는 양식입니다. 요일별로 주간과 야간 담당자, 교대 시간, 전달할 사항을 적을 수 있습니다.',
+  sections:[
+   ['처음 일정을 정할 때','먼저 병원 방문이나 가족 일정처럼 시간이 정해진 약속을 맨 위에 적어 주세요. 그다음 월요일부터 일요일까지 각자 맡을 수 있는 시간을 채우고 비어 있는 시간대를 확인합니다.'],
+   ['교대 시간이 달라졌다면','예정된 시간과 실제 교대한 시간이 다르다면 마지막 메모 칸에 변경 내용을 남겨 주세요. 예를 들어 “수요일 저녁 교대가 6시에서 7시로 변경되어 가족 A가 한 시간 더 머물렀습니다.”처럼 적을 수 있습니다.']
+  ],action:['가족 간병인 신청으로 이동','가족 간병인 신청']
+ },
+ {
+  title:'병원 동행 전 준비물과 약속 장소 체크리스트',date:'2026.12.15',hits:164,category:'병원동행',
+  files:[{path:'escort.pdf',name:'병원동행_준비체크리스트.pdf',bytes:40189}],
+  intro:'예약 시각과 동행인을 만나는 시각을 구분하고, 출발 전에 준비물을 확인할 수 있도록 체크리스트를 준비했습니다. 인쇄한 뒤 확인한 항목에 표시해 보세요.',
+  sections:[
+   ['전날 함께 확인할 사항','진료 예약이 오전 10시라면 이동과 접수에 걸리는 시간을 고려해 만나는 시각을 따로 정합니다. 건물이 여러 동인 병원은 “본관 1층 동쪽 출입구 안쪽”처럼 구체적인 장소를 적어 주세요.'],
+   ['출발하기 전에','병원에서 안내한 서류와 개인 물품을 챙겼는지 살펴보세요. 진료 뒤에 검사나 다른 일정이 있다면 마지막 칸에 적어 동행인과 귀가 시간을 조율할 때 참고하시면 됩니다.']
+  ],action:['동행 매니저 요청으로 이동','동행 매니저 요청']
  }
 ]
 
 function orderedPosts(posts,prefix){
  return posts.map((post,i)=>({...post,key:prefix+i})).sort((a,b)=>b.date.localeCompare(a.date))
 }
-const publication={'공지사항':orderedPosts(notices,'공지'),'자료실':orderedPosts(resources,'자료')}
+const publication={'공지사항':orderedPosts([...notices,...olderNotices],'공지'),'자료실':orderedPosts(resources,'자료')}
 const pageState={logged:false,requests:[],notes:[],claims:[],questions:[],workers:[],branches:[],signatures:[]}
 const uid='care-demo-v1'
 try{Object.assign(pageState,JSON.parse(sessionStorage.getItem(uid)||'{}'))}catch{}
@@ -639,43 +669,26 @@ const searchIcon=boardIcon('<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5
 const forwardIcon=boardIcon('<path d="M4 12h16m-6-6 6 6-6 6"/>')
 const listIcon=boardIcon('<path d="M4 6h.1M4 12h.1M4 18h.1M9 6h11M9 12h11M9 18h11"/>')
 const postTime=date=>'<time datetime="'+one(date.replaceAll('.','-'))+'">'+one(date.replaceAll('-','.'))+'</time>'
-function postList(k){
- const posts=publication[k]
- const rows=posts.map(({title,key,date,hits,category},i)=>`
-  <tr>
-   <td class="post-no">${posts.length-i}</td>
-   <td class="post-type">${category}</td>
-   <td class="post-title">${routeLink(title,key)}</td>
-   <td>${postTime(date)}</td>
-   <td><span class="hit-label">조회 </span>${hits}</td>
-  </tr>`).join('')
- pageContent(k,`
-  <div class="post-tools">
-   <span role="status"></span>
-   <label class="post-search">${searchIcon}<input type="search" aria-label="${k} 검색" placeholder="제목 또는 내용 검색"></label>
-  </div>
-  <table class="post-index" aria-label="${k} 목록">
-   <thead><tr>${['번호','구분','제목','등록일','조회'].map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead>
-   <tbody>${rows}</tbody>
-  </table>
-  <p class="empty" hidden>검색 결과가 없습니다. 다른 단어로 검색해 주세요.</p>`,sheet=>{
-   const input=sheet.querySelector('input')
-   const normalize=text=>text.toLowerCase().replace(/\s/g,'')
-   input.value=postSearch
-   input.oninput=()=>{
-    postSearch=input.value
-    const query=normalize(postSearch)
-    let count=0
-    sheet.querySelectorAll('tbody tr').forEach((row,i)=>{
-     const {category,title,intro,sections}=posts[i]
-     row.hidden=!normalize([category,title,intro,...sections.flat()].join(' ')).includes(query)
-     if(!row.hidden)count++
-    })
-    sheet.querySelector('[role=status]').innerHTML=(query?'검색 결과':'전체')+' <b>'+count+'</b>건'
-    sheet.querySelector('.empty').hidden=count>0
-   }
-   input.oninput()
-  })
+const clipIcon=boardIcon('<path d="m20 11-8.6 8.6a5.6 5.6 0 0 1-8-8L13 2a4 4 0 0 1 5.7 5.7L9 17.4a2.2 2.2 0 0 1-3.1-3.1l9-9"/>')
+const downloadIcon=boardIcon('<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>')
+function fileCount(files){
+ if(!files?.length)return ''
+ const label='첨부파일 '+files.length+'개'
+ return `<span class="file-count" role="img" aria-label="${label}" title="${label}">${clipIcon}${files.length}</span>`
+}
+function downloadList(files){
+ if(!files?.length)return ''
+ return `<section class="downloads" aria-label="첨부파일">
+  <h2>${clipIcon}첨부파일 <b>${files.length}</b></h2>
+  <ul>${files.map(({name,path,bytes})=>`<li>
+   <a href="files/${one(path)}" download="${one(name)}">
+    <span class="file-format" aria-hidden="true">PDF</span>
+    <span class="file-name">${one(name)}</span>
+    <small>${(bytes/1024).toFixed(1)} KB</small>
+    <span class="save-file">${downloadIcon}<span>다운로드</span></span>
+   </a>
+  </li>`).join('')}</ul>
+ </section>`
 }
 function readPost(key){
  const {item}=routes.get(key),posts=publication[item]
@@ -688,6 +701,7 @@ function readPost(key){
    <div class="post-top"><a href="${routeHash(item)}">${listIcon}${item} 목록</a><span>예시 게시글</span></div>
    <h1 id="page-title" tabindex="-1">${one(title)}</h1>
    <div class="post-meta"><b>${category}</b><span>가족간병지원센터</span>${postTime(date)}<span>조회 ${hits}</span></div>
+   ${downloadList(posts[i].files)}
    <div class="post-copy">
     <p>${one(intro)}</p>
     ${sections.map(([head,text])=>`<h2>${one(head)}</h2><p>${one(text)}</p>`).join('')}
@@ -850,7 +864,7 @@ function renderRoute(keepDialog=false){
  if(location.hash.startsWith('#/')){
   try{k=decodeURIComponent(location.hash.slice(2))}catch{}
  }
- if(routes.get(k)?.item!==routes.get(route)?.item)postSearch=''
+ if(routes.get(k)?.item!==routes.get(route)?.item){postSearch='';resetBoard()}
  route=routes.has(k)?k:''
  closeMenu()
  if(panel.open&&!keepDialog)panel.close()
@@ -1039,6 +1053,10 @@ function openPage(k,reset=false){
 }
 function savedList(title,entries,row,action){
  const list=entries.length?'<div class="records">'+entries.map(row).join('')+'</div>':info('저장된 내역이 없습니다.')
+ if(action==='지점 신청'){
+  return pageContent(title,branchToolbar('현재 탭에서 제출한 신청서만 표시됩니다.','지점 신청서 작성',action)+
+   '<div class="branch-history">'+(entries.length?list:'<p class="empty">아직 신청한 지점이 없습니다.</p>')+'</div>')
+ }
  pageContent(title,hint('이 탭에서 체험한 내역입니다. 실제 접수나 전송은 이루어지지 않습니다.')+list+primary(action))
 }
 function signature(draft={}){
@@ -1149,13 +1167,20 @@ function showScreen(k){
  case '자료실':return postList(k)
  case '상담 연결':return display(k,hint(phoneHint)+phoneHours()+primary(pageState.callback?'예약 내역 확인':'전화 상담 예약하기','간편 전화등록')+list(['회원 문의','카톡 상담']))
  case '카톡 상담':return chat()
- case '지점 신청':return form('지점 신청서',hint()+btn('지점 신청 내역'),[1,2,3].map((x,i)=>field('region'+x,x+'지망 지역',['서울','경기','인천'][i])).join('')+info('예시 회원 · 김가온 · 1990.01.01\n010-0000-0000 · care@example.com')+field('address','거주지','서울')+field('job','현재 직업','간병인')+area('자기소개 및 신청 동기','지역에서 돌봄을 지원하고 싶습니다.'),'신청서 제출 체험',(v,invalid)=>{
-  const choices=[v.region1,v.region2,v.region3]
-  const repeated=choices.findIndex((name,i)=>choices.indexOf(name)!==i)
-  if(repeated!==-1)return invalid('region'+(repeated+1),'희망 지역은 지망별로 다르게 입력해 주세요.')
-  pageState.branches.unshift({...v,date:today()})
-  complete('지점 신청 체험 완료','희망 지역을 '+one(choices.join(' → '))+' 순서로 선택했습니다.','지점 신청 내역','지점 신청 내역 보기')
- })
+ case '지점 신청':{
+  const top=branchToolbar('체험용 신청서입니다. 실제 개인정보는 입력하지 마세요.','지점 신청 내역','지점 신청 내역')
+  const regions=['서울','경기','인천'].map((name,i)=>field('region'+(i+1),(i+1)+'지망 지역',name)).join('')
+  const address=field('address','거주지','서울'),job=field('job','현재 직업','간병인')
+  const reason=area('자기소개 및 신청 동기','지역에서 돌봄을 지원하고 싶습니다.')
+  const fields=branchFields(regions,address,job,reason)
+  return form('지점 신청서',top,fields,'신청서 제출 체험',(v,invalid)=>{
+   const choices=[v.region1,v.region2,v.region3]
+   const repeated=choices.findIndex((name,i)=>choices.indexOf(name)!==i)
+   if(repeated!==-1)return invalid('region'+(repeated+1),'희망 지역은 지망별로 다르게 입력해 주세요.')
+   pageState.branches.unshift({...v,date:today()})
+   complete('지점 신청 체험 완료','희망 지역을 '+one(choices.join(' → '))+' 순서로 선택했습니다.','지점 신청 내역','지점 신청 내역 보기')
+  })
+ }
  default:throw Error('연결되지 않은 메뉴 '+k)
  }
 }
